@@ -28,6 +28,7 @@ button:hover{background:#095c42}
 .subbtn:hover{background:#095c42}
 .subscribe img{margin:8px auto}
 .note{color:#555;font-size:.9em}
+.roadmap li{margin:12px 0}
 </style>
 </head>
 <body>
@@ -180,6 +181,33 @@ document.getElementById('auditForm').addEventListener('submit', function(e){
   if (rating !== '' && rating !== '3.5' && !isNaN(reviews) && reviews >= 20) goods.push('<b>Reputation to build on.</b> A solid rating with real volume — the foundation is there.');
   if (gaps.length === 0) goods.push('<b>Nothing broken stood out from what you entered.</b> If calls still feel slow, the gap is usually volume against one specific competitor — check their count and run this again.');
 
+  // Growth roadmap — the same fixes, re-ordered by impact. Only what was entered.
+  var roadmap = [];
+  var aiStep = '';
+  if (aiShows === 'yes' && aiCited === 'no') aiStep = '<b>Get cited in Google\'s AI Overview.</b> The AI answer shows for your service and city, and you\'re not in it — the pages it cites get the call before anyone scrolls.';
+  var citeFixes = [];
+  if (aiAnswers === 'none') citeFixes.push('your pages don\'t answer the questions it builds from — price or price range, how long the job takes, what\'s included');
+  else if (aiAnswers === 'some') citeFixes.push('your pages answer some of those questions, not all of them');
+  if (aiTrust === 'none') citeFixes.push('your main page is missing the trust signals it looks for — your real photos, your service area, and your Google reviews');
+  else if (aiTrust === 'some') citeFixes.push('some of those trust signals are missing from your main page');
+  if (citeFixes.length) {
+    if (aiStep) aiStep += ' To get in: ' + citeFixes.join('; ') + '.';
+    else {
+      var citeText = citeFixes.join('; ');
+      citeText = citeText.charAt(0).toUpperCase() + citeText.slice(1);
+      roadmap.push('<b>Make your pages worth citing.</b> ' + citeText + ' — that\'s what Google\'s AI looks for when it picks pages to cite.');
+    }
+  }
+  if (aiStep) roadmap.push(aiStep);
+  if (!isNaN(reviews) && !isNaN(replied) && reviews > 0 && replied < reviews) roadmap.push('<b>Reply to your ' + (reviews - replied) + ' unanswered review(s).</b> You have ' + reviews + ' reviews and replied to ' + replied + '. A reply takes a minute and tells the next customer you\'re paying attention.');
+  if (!isNaN(reviews) && !isNaN(comp) && reviews < comp) roadmap.push('<b>Close the review gap.</b> You show ' + reviews + ' reviews and a competitor shows ' + comp + '. Customers read that as the competitor being the safer pick — ask every customer after every job.');
+  else if (!isNaN(reviews) && reviews === 0) roadmap.push('<b>Get your first reviews showing.</b> Great work with nothing to show for it on Google — customers have no proof to pick you by. Ask every customer after every job.');
+  if (rating === '') roadmap.push('<b>Get a star rating showing.</b> A customer comparing two shops picks the one with stars. Until you have a rating, every search is a coin flip.');
+  else if (rating === '3.5') roadmap.push('<b>Lift the rating.</b> At 3.5 or below, customers leave before they call. A steady stream of real reviews from every customer is what buries one bad day.');
+  if (unclaimed.length > 0) roadmap.push('<b>Claim your AI-search profiles: ' + unclaimed.join(', ') + '.</b> ' + (unclaimed.length === 5 ? 'None of the five are claimed, so when someone asks ChatGPT for a shop like yours, it has nothing to find.' : 'Unclaimed means customers who ask AI never see you.'));
+  if (posts === 'no') roadmap.push('<b>Post on your Google profile.</b> Nothing in the last month makes the page look closed or out of business — one post a week keeps it looking alive.');
+  if (site === 'no') roadmap.push('<b>Get a website.</b> Customers who want to check you out have nowhere to go, and Google has one less reason to trust the listing.');
+
   var html = '<p>' + who + ' — here is what a customer sees, and what it is costing you:</p>';
   if (aiAnswered > 0) {
     var aiBand = aiScore >= 70 ? 'Your pages are in the running for AI Overview citations.' : (aiScore >= 40 ? 'Partly visible — some of what Google\'s AI looks for is there, some isn\'t.' : 'Mostly invisible to Google\'s AI answers — the fixes below are where the points are.');
@@ -187,9 +215,9 @@ document.getElementById('auditForm').addEventListener('submit', function(e){
   }
   gaps.forEach(function(g){ html += '<div class="gap">' + g + '</div>'; });
   goods.forEach(function(g){ html += '<div class="good">' + g + '</div>'; });
-  if (gaps.length) {
-    html += '<h2>What to fix first</h2><ol>';
-    gaps.slice(0, 3).forEach(function(g){ html += '<li>' + g.replace(/<[^>]+>/g, '') + '</li>'; });
+  if (roadmap.length) {
+    html += '<h2>Your Growth Roadmap</h2><p>Your fixes above, in order — what moves the needle first. Built only from what you entered.</p><ol class="roadmap">';
+    roadmap.forEach(function(r){ html += '<li>' + r + '</li>'; });
     html += '</ol>';
   }
   if (skipped.length) html += '<p class="note">Skipped (left blank): ' + skipped.join(', ') + '. Fill those in and run it again for a fuller picture.</p>';
