@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Free Google Page Audit — Word Gets Around</title>
-<meta name="description" content="Free 60-second audit: see what customers see on your Google page, and what it's costing you.">
+<meta name="description" content="Free 60-second audit: see what customers see on your Google page, whether Google's AI Overview answers cite your business, and what it's costing you.">
 <meta property="og:title" content="Free Google Page Audit — Word Gets Around">
-<meta property="og:description" content="Free 60-second audit: see your Google page the way customers see it, and what it's costing you in calls. Done-for-you reviews and posts for single-location home-service shops — $99 Fix-Up, then $199 a month, no contract.">
+<meta property="og:description" content="Free 60-second audit: see your Google page the way customers see it, whether Google's AI Overview cites you, and what it's costing you in calls. Done-for-you reviews and posts for single-location home-service shops — $99 Fix-Up, then $199 a month, no contract.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://leviathiam.github.io/free-audit.html">
 <meta property="og:site_name" content="Word Gets Around">
@@ -32,7 +32,7 @@ button:hover{background:#095c42}
 </head>
 <body>
 <h1>Is your Google page costing you calls?</h1>
-<p>Run a free 60-second audit. Answer what you know — anything you leave blank just gets skipped, nothing gets guessed.</p>
+<p>Run a free 60-second audit. Answer what you know — anything you leave blank just gets skipped, nothing gets guessed. New: it also checks whether Google's AI Overview answers cite your business for your service and your city.</p>
 <p class="note">Looking for the DIY kits? <a href="index.html#kits">Same review systems, do-it-yourself — from $19</a>.</p>
 <form id="auditForm">
 <label>Business name <input id="biz" type="text" placeholder="e.g. Smith Plumbing"></label>
@@ -73,6 +73,16 @@ button:hover{background:#095c42}
 <select id="p-apple"><option value="">Don't know</option><option value="yes">Claimed</option><option value="no">Not claimed</option></select></label>
 <label>Nextdoor
 <select id="p-nextdoor"><option value="">Don't know</option><option value="yes">Claimed</option><option value="no">Not claimed</option></select></label>
+<h2>AI Overview visibility — does Google's AI answer cite you?</h2>
+<p class="note">Google now answers a lot of local service searches itself, with an AI Overview at the top of the page — built from a small set of pages it cites. If your pages aren't the ones it pulls from, you're invisible for the searches that matter most. Answer from what you've actually seen — anything you leave blank just gets skipped.</p>
+<label>When you Google your main service + your city (e.g. "plumber Springfield IL"), does Google show an AI Overview answer at the top?
+<select id="ai-shows"><option value="">Not sure / haven't checked</option><option value="yes">Yes, an AI Overview shows</option><option value="no">No AI Overview shows</option></select></label>
+<label>Does that AI Overview mention or link to your business?
+<select id="ai-cited"><option value="">Not sure / haven't checked</option><option value="yes">Yes, we're mentioned or linked</option><option value="no">No, we're not in it</option></select></label>
+<label>Do your service pages answer the questions customers actually ask — price or price range, how long the job takes, what's included?
+<select id="ai-answers"><option value="">Not sure</option><option value="all">Yes — price, timing, and what's included</option><option value="some">Some of them</option><option value="none">No — none of that is on the page</option></select></label>
+<label>Does your main service page show your real photos, your service area, and your Google reviews?
+<select id="ai-trust"><option value="">Not sure</option><option value="all">Yes — all three</option><option value="some">Some of them</option><option value="none">No — none of that is on the page</option></select></label>
 <button type="submit">Run my free audit</button>
 </form>
 
@@ -124,6 +134,15 @@ document.getElementById('auditForm').addEventListener('submit', function(e){
     else if (v === 'yes') claimedCount++;
   });
   answeredCount = claimedCount + unclaimed.length;
+  var aiShows = document.getElementById('ai-shows').value;
+  var aiCited = document.getElementById('ai-cited').value;
+  var aiAnswers = document.getElementById('ai-answers').value;
+  var aiTrust = document.getElementById('ai-trust').value;
+  var aiScore = 0, aiAnswered = 0;
+  if (aiShows !== '') { aiAnswered++; if (aiShows === 'yes') aiScore += 20; }
+  if (aiCited !== '') { aiAnswered++; if (aiCited === 'yes') aiScore += 40; }
+  if (aiAnswers !== '') { aiAnswered++; if (aiAnswers === 'all') aiScore += 25; else if (aiAnswers === 'some') aiScore += 12; }
+  if (aiTrust !== '') { aiAnswered++; if (aiTrust === 'all') aiScore += 15; else if (aiTrust === 'some') aiScore += 7; }
 
   var who = (biz ? biz : 'Your shop') + (city ? ' (' + city + ')' : '');
   document.getElementById('rHead').textContent = 'Your audit' + (biz ? ' — ' + biz : '');
@@ -146,12 +165,26 @@ document.getElementById('auditForm').addEventListener('submit', function(e){
   if (unclaimed.length === 5) gaps.push('<b>Invisible to AI search.</b> None of your five AI-search profiles are claimed — Bing Places, Better Business Bureau, Yelp, Apple Maps, Nextdoor. When someone asks ChatGPT for a shop like yours, it has nothing to find.');
   else if (unclaimed.length > 0) gaps.push('<b>' + unclaimed.length + ' AI-search profile(s) unclaimed.</b> ' + unclaimed.join(', ') + ' — AI search (ChatGPT and the rest) pulls local business info from these. Unclaimed means customers who ask AI never see you.');
   if (answeredCount === 5 && claimedCount === 5) goods.push('<b>Claimed everywhere AI looks.</b> All five AI-search profiles are claimed — Bing Places, Better Business Bureau, Yelp, Apple Maps, Nextdoor. Customers who ask ChatGPT can actually find you.');
+  if (aiShows === 'yes' && aiCited === 'no') gaps.push('<b>Google\'s AI Overview shows — but you\'re not in it.</b> For your service and city, Google answers at the top of the page before anyone scrolls, built from the pages it cites. Right now those pages are your competitors\'.');
+  else if (aiCited === 'yes') goods.push('<b>Cited in Google\'s AI Overview.</b> Your business is one of the sources Google\'s AI answer pulls from for your service and city — that\'s the top of the page before anyone scrolls.');
+  if (aiAnswers === 'none') gaps.push('<b>Your pages don\'t answer the questions customers ask.</b> Price or price range, how long the job takes, what\'s included — those are the exact questions Google\'s AI Overview builds its answers from. If your page doesn\'t answer them, it can\'t cite you.');
+  else if (aiAnswers === 'some') gaps.push('<b>Your pages answer some customer questions, not all.</b> Price, timing, and what\'s included are what Google\'s AI looks for — every one missing is a reason to cite a competitor instead.');
+  else if (aiAnswers === 'all') goods.push('<b>Your pages answer the questions customers ask.</b> Price, timing, and what\'s included — that\'s what Google\'s AI Overview builds its answers from.');
+  if (aiTrust === 'none') gaps.push('<b>Missing the trust signals Google cites.</b> Your main service page doesn\'t show your real photos, your service area, or your Google reviews — the signals Google\'s AI uses to pick which pages to cite.');
+  else if (aiTrust === 'some') gaps.push('<b>Some trust signals, not all three.</b> Real photos, service area, and Google reviews on your main service page are what Google\'s AI uses to pick which pages to cite.');
+  else if (aiTrust === 'all') goods.push('<b>Trust signals in place.</b> Your main service page shows your real photos, your service area, and your Google reviews — the signals Google\'s AI uses to pick which pages to cite.');
+  if (aiAnswered === 0) skipped.push('AI Overview check');
+  else if (aiAnswered < 4) skipped.push('AI Overview check (' + aiAnswered + ' of 4 answered)');
 
   if (!isNaN(years) && years >= 10) goods.push('<b>Established shop.</b> ' + years + ' years in business is real trust — your page just isn\'t showing it yet.');
   if (rating !== '' && rating !== '3.5' && !isNaN(reviews) && reviews >= 20) goods.push('<b>Reputation to build on.</b> A solid rating with real volume — the foundation is there.');
   if (gaps.length === 0) goods.push('<b>Nothing broken stood out from what you entered.</b> If calls still feel slow, the gap is usually volume against one specific competitor — check their count and run this again.');
 
   var html = '<p>' + who + ' — here is what a customer sees, and what it is costing you:</p>';
+  if (aiAnswered > 0) {
+    var aiBand = aiScore >= 70 ? 'Your pages are in the running for AI Overview citations.' : (aiScore >= 40 ? 'Partly visible — some of what Google\'s AI looks for is there, some isn\'t.' : 'Mostly invisible to Google\'s AI answers — the fixes below are where the points are.');
+    html += '<p><b>AI Overview visibility score: ' + aiScore + '/100</b> — from what you entered (' + aiAnswered + ' of 4 questions). ' + aiBand + '</p>';
+  }
   gaps.forEach(function(g){ html += '<div class="gap">' + g + '</div>'; });
   goods.forEach(function(g){ html += '<div class="good">' + g + '</div>'; });
   if (gaps.length) {
