@@ -62,6 +62,13 @@ button:hover{background:#095c42}
 <select id="site"><option value="">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
 <label>Any posts on your Google profile in the last month?
 <select id="posts"><option value="">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
+<h2>Your Google profile — hours, photos, review link</h2>
+<p class="note">Three things customers check before they call — answer from what you actually see on your Google profile.</p>
+<label>Are the hours on your Google profile correct?
+<select id="hours"><option value="">Not sure</option><option value="yes">Yes, correct</option><option value="no">No, wrong or missing</option></select></label>
+<label>How many photos are on your Google profile? <input id="photos" type="number" min="0" placeholder="e.g. 4"></label>
+<label>Do customers have an easy way to leave you a review — a review link or QR code where they can find it?
+<select id="reviewlink"><option value="">Not sure</option><option value="yes">Yes — link or QR code out there</option><option value="no">No</option></select></label>
 <h2>AI search — 5 profiles customers (and ChatGPT) check</h2>
 <p class="note">Google isn't the only place customers look. AI search — ChatGPT and the rest — pulls local business info from these five profiles. For each one, is it claimed in your business's name?</p>
 <label>Bing Places for Business
@@ -121,6 +128,9 @@ document.getElementById('auditForm').addEventListener('submit', function(e){
   var comp = parseInt(document.getElementById('comp').value, 10);
   var site = document.getElementById('site').value;
   var posts = document.getElementById('posts').value;
+  var hours = document.getElementById('hours').value;
+  var photos = parseInt(document.getElementById('photos').value, 10);
+  var reviewLink = document.getElementById('reviewlink').value;
   var profiles = [
     ['p-bing', 'Bing Places'],
     ['p-bbb', 'Better Business Bureau'],
@@ -163,6 +173,13 @@ document.getElementById('auditForm').addEventListener('submit', function(e){
   else if (site === '') skipped.push('website');
   if (posts === 'no') gaps.push('<b>Silent profile.</b> No posts in the last month makes the page look closed or out of business, and Google rewards pages that stay active.');
   else if (posts === '') skipped.push('recent posts');
+  if (hours === 'no') gaps.push('<b>Wrong hours on Google.</b> A customer who checks before calling and sees the wrong hours either shows up when you\'re closed or calls a competitor who looks open.');
+  else if (hours === '') skipped.push('Google hours');
+  if (isNaN(photos)) skipped.push('photo count');
+  else if (photos === 0) gaps.push('<b>No photos on your Google profile.</b> Customers pick the shop they can see — an empty profile next to a competitor full of real job photos loses before anyone calls.');
+  else if (photos <= 5) gaps.push('<b>Only ' + photos + ' photo(s) on your Google profile.</b> Customers pick the shop they can see — real photos of your work beat a nearly empty profile.');
+  if (reviewLink === 'no') gaps.push('<b>No easy way for customers to leave a review.</b> If there\'s no review link or QR code where customers can find it, most happy customers never bother — and the reviews you should be getting never show up.');
+  else if (reviewLink === '') skipped.push('review link');
   if (unclaimed.length === 5) gaps.push('<b>Invisible to AI search.</b> None of your five AI-search profiles are claimed — Bing Places, Better Business Bureau, Yelp, Apple Maps, Nextdoor. When someone asks ChatGPT for a shop like yours, it has nothing to find.');
   else if (unclaimed.length > 0) gaps.push('<b>' + unclaimed.length + ' AI-search profile(s) unclaimed.</b> ' + unclaimed.join(', ') + ' — AI search (ChatGPT and the rest) pulls local business info from these. Unclaimed means customers who ask AI never see you.');
   if (answeredCount === 5 && claimedCount === 5) goods.push('<b>Claimed everywhere AI looks.</b> All five AI-search profiles are claimed — Bing Places, Better Business Bureau, Yelp, Apple Maps, Nextdoor. Customers who ask ChatGPT can actually find you.');
@@ -174,6 +191,7 @@ document.getElementById('auditForm').addEventListener('submit', function(e){
   if (aiTrust === 'none') gaps.push('<b>Missing the trust signals Google cites.</b> Your main service page doesn\'t show your real photos, your service area, or your Google reviews — the signals Google\'s AI uses to pick which pages to cite.');
   else if (aiTrust === 'some') gaps.push('<b>Some trust signals, not all three.</b> Real photos, service area, and Google reviews on your main service page are what Google\'s AI uses to pick which pages to cite.');
   else if (aiTrust === 'all') goods.push('<b>Trust signals in place.</b> Your main service page shows your real photos, your service area, and your Google reviews — the signals Google\'s AI uses to pick which pages to cite.');
+  if (!isNaN(photos) && photos >= 6) goods.push('<b>Plenty of photos on your Google profile.</b> ' + photos + ' photos — customers can see the work before they call.');
   if (aiAnswered === 0) skipped.push('AI Overview check');
   else if (aiAnswered < 4) skipped.push('AI Overview check (' + aiAnswered + ' of 4 answered)');
 
@@ -199,11 +217,15 @@ document.getElementById('auditForm').addEventListener('submit', function(e){
     }
   }
   if (aiStep) roadmap.push(aiStep);
+  if (hours === 'no') roadmap.push('<b>Fix your hours on Google.</b> Wrong hours turn customers away today — they show up when you\'re closed or call a competitor who looks open.');
   if (!isNaN(reviews) && !isNaN(replied) && reviews > 0 && replied < reviews) roadmap.push('<b>Reply to your ' + (reviews - replied) + ' unanswered review(s).</b> You have ' + reviews + ' reviews and replied to ' + replied + '. A reply takes a minute and tells the next customer you\'re paying attention.');
+  if (reviewLink === 'no') roadmap.push('<b>Put a review link or QR code where customers can find it.</b> Without an easy way to leave one, most happy customers never bother — and the reviews that close the gap never show up.');
   if (!isNaN(reviews) && !isNaN(comp) && reviews < comp) roadmap.push('<b>Close the review gap.</b> You show ' + reviews + ' reviews and a competitor shows ' + comp + '. Customers read that as the competitor being the safer pick — ask every customer after every job.');
   else if (!isNaN(reviews) && reviews === 0) roadmap.push('<b>Get your first reviews showing.</b> Great work with nothing to show for it on Google — customers have no proof to pick you by. Ask every customer after every job.');
   if (rating === '') roadmap.push('<b>Get a star rating showing.</b> A customer comparing two shops picks the one with stars. Until you have a rating, every search is a coin flip.');
   else if (rating === '3.5') roadmap.push('<b>Lift the rating.</b> At 3.5 or below, customers leave before they call. A steady stream of real reviews from every customer is what buries one bad day.');
+  if (!isNaN(photos) && photos === 0) roadmap.push('<b>Add real photos to your Google profile.</b> No photos at all — customers pick the shop they can see. Real photos of your work, not stock.');
+  else if (!isNaN(photos) && photos <= 5) roadmap.push('<b>Add more real photos to your Google profile.</b> You have ' + photos + ' — customers pick the shop they can see, and a nearly empty profile loses to a competitor full of job photos.');
   if (unclaimed.length > 0) roadmap.push('<b>Claim your AI-search profiles: ' + unclaimed.join(', ') + '.</b> ' + (unclaimed.length === 5 ? 'None of the five are claimed, so when someone asks ChatGPT for a shop like yours, it has nothing to find.' : 'Unclaimed means customers who ask AI never see you.'));
   if (posts === 'no') roadmap.push('<b>Post on your Google profile.</b> Nothing in the last month makes the page look closed or out of business — one post a week keeps it looking alive.');
   if (site === 'no') roadmap.push('<b>Get a website.</b> Customers who want to check you out have nowhere to go, and Google has one less reason to trust the listing.');
