@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Free Review Tools — Word Gets Around</title>
+<meta name="description" content="Four free tools for single-location home-service shops: a Google review link generator, a review QR code generator, a review calculator, and a printable review card maker. No sign-up, nothing sent anywhere — everything runs in your browser.">
+<meta property="og:title" content="Free Review Tools — Word Gets Around">
+<meta property="og:description" content="Free review link generator, QR code generator, review calculator, and printable review card maker for home-service shops. No sign-up.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://leviathiam.github.io/tools.html">
+<meta property="og:site_name" content="Word Gets Around">
+<link rel="canonical" href="https://leviathiam.github.io/tools.html">
+<style>
+  :root{
+    --navy:#10243e; --navy2:#0b1a2e; --amber:#f2a81d; --amber-d:#d18f0e;
+    --ink:#1c2733; --muted:#5a6a7a; --bg:#ffffff; --bg-soft:#f4f7fa; --line:#dde5ec;
+    --radius:14px;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;color:var(--ink);background:var(--bg);line-height:1.6;font-size:17px}
+  a{color:var(--navy)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  header{position:sticky;top:0;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line);z-index:10}
+  .nav{display:flex;align-items:center;justify-content:space-between;padding:14px 0;flex-wrap:wrap;gap:8px}
+  .brand{font-weight:800;font-size:1.25rem;color:var(--navy);letter-spacing:.2px;text-decoration:none}
+  .brand span{color:var(--amber-d)}
+  .navlink{color:var(--navy);font-weight:600;text-decoration:none;font-size:.95rem;margin-right:18px}
+  .nav-cta{background:var(--amber);color:var(--navy2);font-weight:700;padding:10px 18px;border-radius:999px;text-decoration:none;font-size:.95rem}
+  .nav-cta:hover{background:var(--amber-d);color:#fff}
+  .hero{background:linear-gradient(160deg,var(--navy) 0%,var(--navy2) 100%);color:#fff;padding:64px 0 56px}
+  .hero h1{font-size:2.3rem;line-height:1.15;font-weight:800;max-width:720px}
+  .hero h1 em{font-style:normal;color:var(--amber)}
+  .hero p{margin:18px 0 0;font-size:1.12rem;color:#cfdce9;max-width:640px}
+  section{padding:56px 0}
+  .soft{background:var(--bg-soft)}
+  h2{font-size:1.7rem;color:var(--navy);line-height:1.25;margin-bottom:10px}
+  .lede{color:var(--muted);max-width:680px;margin-bottom:32px}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+  .tool{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
+  .tool h3{color:var(--navy);font-size:1.15rem;margin-bottom:6px}
+  .tool p{color:var(--muted);font-size:.97rem;margin-bottom:12px}
+  label{display:block;margin:12px 0 4px;font-weight:600;font-size:.95rem}
+  input{width:100%;padding:11px;font-size:1em;border:1px solid #bbb;border-radius:8px;box-sizing:border-box}
+  button{background:var(--amber);color:var(--navy2);border:0;padding:13px 20px;font-size:1em;font-weight:700;border-radius:999px;width:100%;margin-top:16px;cursor:pointer}
+  button:hover{background:var(--amber-d);color:#fff}
+  button.secondary{background:var(--navy);color:#fff}
+  button.secondary:hover{background:var(--navy2)}
+  .out{display:none;margin-top:16px;background:var(--bg-soft);border:1px solid var(--line);border-radius:10px;padding:16px;word-break:break-word}
+  .out p{color:var(--ink);font-size:.97rem;margin-bottom:8px}
+  .out .big{font-size:1.25rem;font-weight:800;color:var(--navy)}
+  .fineprint{color:var(--muted);font-size:.88rem;margin-top:12px}
+  .qrimg{display:block;margin:12px auto;max-width:100%;height:auto;border:1px solid var(--line);border-radius:8px;background:#fff}
+  /* printable review card */
+  .review-card{border:2px solid var(--navy);border-radius:14px;padding:28px 22px;text-align:center;background:#fff;max-width:380px;margin:16px auto 0}
+  .review-card .bizname{font-size:1.4rem;font-weight:800;color:var(--navy);line-height:1.2}
+  .review-card .ask{font-size:1.05rem;margin:10px 0 4px;color:var(--ink)}
+  .review-card .phone{color:var(--muted);font-size:.95rem;margin-top:10px}
+  .cta-band{background:var(--navy);color:#fff;text-align:center;padding:64px 0}
+  .cta-band h2{color:#fff}
+  .cta-band p{color:#cfdce9;max-width:560px;margin:0 auto 28px}
+  .btnrow{display:flex;gap:14px;flex-wrap:wrap;justify-content:center}
+  .btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;font-size:1rem}
+  .btn-amber{background:var(--amber);color:var(--navy2)}
+  .btn-amber:hover{background:var(--amber-d);color:#fff}
+  .btn-ghost{border:2px solid #47617f;color:#fff}
+  .btn-ghost:hover{border-color:var(--amber);color:var(--amber)}
+  footer{background:var(--navy2);color:#8ea4bb;padding:34px 0;font-size:.92rem}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+  footer a{color:#cfdce9}
+  @media (max-width:640px){ .hero h1{font-size:1.9rem} section{padding:44px 0} }
+  @media print{
+    body *{visibility:hidden}
+    #cardPreview, #cardPreview *{visibility:visible}
+    #cardPreview{position:absolute;left:0;top:0;width:100%;margin:0}
+    #cardPreview .review-card{border:2px solid #000;max-width:100%}
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="index.html">Word Gets <span>Around</span></a>
+    <span style="margin-left:auto">
+      <a class="navlink" href="index.html#kits">DIY Kits</a>
+      <a class="navlink" href="tools.html">Free Tools</a>
+      <a class="navlink" href="manifesto.html">Manifesto</a>
+    </span>
+    <a class="nav-cta" href="free-audit.html">Get a Free Audit</a>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <h1>Free tools for your shop. <em>No sign-up, no catch.</em></h1>
+    <p>Four tools every home-service shop needs to start getting Google reviews: your direct review link, a QR code for it, the money math, and a card you can print today. Everything runs in your browser — nothing you type here is sent anywhere.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <h2>The tools</h2>
+    <p class="lede">Use one, use all four. If you'd rather have us run the whole thing for you, that's the $199-a-month service — but these are yours free either way.</p>
+    <div class="grid">
+
+      <div class="tool" id="link-tool">
+        <h3>1. Review Link Generator</h3>
+        <p>Turn your Google Place ID into a direct "write a review" link you can text, email, or print.</p>
+        <label for="placeId">Your Google Place ID</label>
+        <input id="placeId" type="text" placeholder="e.g. ChIJN1t_tDeuEmsRUsoyG83frY" autocomplete="off">
+        <p class="fineprint">Where to find it: search "Place ID finder" on Google, look up your business, and copy the Place ID — it's the long code, usually starting with ChIJ.</p>
+        <button type="button" onclick="makeLink()">Get my review link</button>
+        <div class="out" id="linkOut">
+          <p>Your direct review link:</p>
+          <p><a id="reviewLink" href="#" target="_blank" rel="noopener"></a></p>
+          <button type="button" class="secondary" onclick="copyLink()">Copy link</button>
+          <p class="fineprint" id="copyMsg"></p>
+        </div>
+      </div>
+
+      <div class="tool" id="qr-tool">
+        <h3>2. Review QR Code Generator</h3>
+        <p>Paste any review link and get a QR code you can download, print, and stick on a card, an invoice, or the van.</p>
+        <label for="qrUrl">Your review link</label>
+        <input id="qrUrl" type="url" placeholder="https://search.google.com/local/writereview?placeid=..." autocomplete="off">
+        <button type="button" onclick="makeQR()">Make my QR code</button>
+        <div class="out" id="qrOut">
+          <img class="qrimg" id="qrImg" src="" alt="QR code for your review link" width="300" height="300">
+          <p style="text-align:center"><a id="qrDownload" href="#" download="review-qr.png">Download QR code (PNG)</a></p>
+          <p class="fineprint">Test it with your own phone camera before you print a stack — it should open your review page straight away.</p>
+        </div>
+      </div>
+
+      <div class="tool" id="calc-tool">
+        <h3>3. Review Calculator</h3>
+        <p>What is one extra job a month worth to your shop over a year — and how does that stack up against $199 a month?</p>
+        <label for="jobValue">Average job value ($)</label>
+        <input id="jobValue" type="number" min="0" placeholder="e.g. 600">
+        <label for="jobsPerMonth">Jobs per month</label>
+        <input id="jobsPerMonth" type="number" min="0" placeholder="e.g. 40">
+        <label for="reviewCount">Current Google review count</label>
+        <input id="reviewCount" type="number" min="0" placeholder="e.g. 12">
+        <button type="button" onclick="calcROI()">Run the numbers</button>
+        <div class="out" id="calcOut"></div>
+        <p class="fineprint"><b>One extra job pays for the year.</b> A typical $1,200 roof repair — or two $600 plumbing calls — covers a full year of Word Gets Around at $199 a month. Those are typical job prices, not a guarantee.</p>
+      </div>
+
+      <div class="tool" id="card-tool">
+        <h3>4. Review Card Maker</h3>
+        <p>Make a clean printable card: your business name, a QR code to your review link, and your phone number. Hand it to every happy customer.</p>
+        <label for="cardBiz">Business name</label>
+        <input id="cardBiz" type="text" placeholder="e.g. Smith Plumbing" autocomplete="off">
+        <label for="cardLink">Review link</label>
+        <input id="cardLink" type="url" placeholder="Paste your review link (or make one with tool 1 above)" autocomplete="off">
+        <label for="cardPhone">Phone (optional)</label>
+        <input id="cardPhone" type="tel" placeholder="e.g. 309-270-6150" autocomplete="off">
+        <button type="button" onclick="makeCard()">Make my review card</button>
+        <div class="out" id="cardOut">
+          <div id="cardPreview">
+            <div class="review-card">
+              <div class="bizname" id="cardBizName"></div>
+              <div class="ask">Please leave us a Google review</div>
+              <p style="color:var(--muted);font-size:.92rem;margin:0">Scan with your phone camera — it takes about 30 seconds.</p>
+              <img class="qrimg" id="cardQr" src="" alt="QR code to leave a Google review" width="220" height="220">
+              <div class="phone" id="cardPhoneOut"></div>
+            </div>
+          </div>
+          <button type="button" class="secondary" onclick="window.print()">Print this card</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="soft">
+  <div class="wrap">
+    <h2>Want the asking done for you?</h2>
+    <p class="lede">The tools above are the pieces. The service is the system: we ask every happy customer, reply to every review, and keep your Google and Facebook pages current — free audit first, then a $99 one-time Fix-Up, then $199 a month, no contract.</p>
+    <div class="btnrow" style="justify-content:flex-start">
+      <a class="btn btn-amber" href="free-audit.html" style="background:var(--navy);color:#fff">Run a free instant audit</a>
+      <a class="btn btn-amber" href="index.html">See the full service</a>
+    </div>
+  </div>
+</section>
+
+<div class="cta-band">
+  <div class="wrap">
+    <h2>Start with the free audit</h2>
+    <p>Send us your business name, your city, and a link to your Google listing. We'll send back a short, honest audit — what a customer sees, what's costing you calls, and what we'd fix first.</p>
+    <div class="btnrow">
+      <a class="btn btn-amber" href="mailto:wordgetsaroundreviews@gmail.com?subject=Free%20Google%20page%20audit%20request&amp;body=Business%20name%3A%0ACity%3A%0AGoogle%20listing%20link%20(if%20you%20have%20it)%3A%0A">Email Us for Your Free Audit</a>
+      <a class="btn btn-ghost" href="free-audit.html">Run a free instant audit</a>
+    </div>
+    <p style="text-align:center;margin-top:14px">Or call or text: <a href="tel:+13092706150" style="color:#fff;font-weight:700">309-270-6150</a></p>
+  </div>
+</div>
+
+<footer>
+  <div class="wrap">
+    <div>© 2026 Word Gets Around. All rights reserved. · <a href="manifesto.html">No-Contract Manifesto</a> · <a href="tools.html">Free Tools</a></div>
+    <div><a href="mailto:wordgetsaroundreviews@gmail.com">wordgetsaroundreviews@gmail.com</a> · <a href="tel:+13092706150">309-270-6150</a></div>
+  </div>
+</footer>
+
+<script>
+function qrUrlFor(link, size) {
+  return 'https://api.qrserver.com/v1/create-qr-code/?size=' + size + 'x' + size + '&data=' + encodeURIComponent(link);
+}
+function makeLink() {
+  var pid = document.getElementById('placeId').value.trim();
+  var out = document.getElementById('linkOut');
+  var msg = document.getElementById('copyMsg');
+  msg.textContent = '';
+  if (!pid) { out.style.display = 'block'; document.getElementById('reviewLink').textContent = 'Enter your Place ID above first — the link needs it.'; document.getElementById('reviewLink').removeAttribute('href'); return; }
+  var link = 'https://search.google.com/local/writereview?placeid=' + encodeURIComponent(pid);
+  var a = document.getElementById('reviewLink');
+  a.textContent = link;
+  a.href = link;
+  out.style.display = 'block';
+}
+function copyLink() {
+  var link = document.getElementById('reviewLink').href;
+  var msg = document.getElementById('copyMsg');
+  if (!link || link.indexOf('writereview') === -1) { msg.textContent = 'Make the link first, then copy it.'; return; }
+  function done() { msg.textContent = 'Copied — paste it into a text, an email, or your invoice.'; }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(link).then(done, function() { msg.textContent = 'Copy didn\'t work in this browser — long-press the link to copy it.'; });
+  } else {
+    var ta = document.createElement('textarea');
+    ta.value = link; document.body.appendChild(ta); ta.select();
+    try { document.execCommand('copy'); done(); } catch (e) { msg.textContent = 'Copy didn\'t work in this browser — long-press the link to copy it.'; }
+    document.body.removeChild(ta);
+  }
+}
+function makeQR() {
+  var url = document.getElementById('qrUrl').value.trim();
+  var out = document.getElementById('qrOut');
+  if (!url) { out.style.display = 'block'; document.getElementById('qrImg').removeAttribute('src'); document.getElementById('qrImg').alt = 'Paste your review link above first.'; return; }
+  var src = qrUrlFor(url, 300);
+  document.getElementById('qrImg').src = src;
+  document.getElementById('qrImg').alt = 'QR code for ' + url;
+  var dl = document.getElementById('qrDownload');
+  dl.href = src;
+  out.style.display = 'block';
+}
+function fmt(n) {
+  return '$' + Math.round(n).toLocaleString('en-US');
+}
+function calcROI() {
+  var job = parseFloat(document.getElementById('jobValue').value);
+  var jobs = parseFloat(document.getElementById('jobsPerMonth').value);
+  var revs = parseInt(document.getElementById('reviewCount').value, 10);
+  var out = document.getElementById('calcOut');
+  if (isNaN(job) || job <= 0) { out.style.display = 'block'; out.innerHTML = '<p>Enter your average job value above first — the math needs it.</p>'; return; }
+  var oneExtraYear = job * 12;
+  var wgaYear = 199 * 12;
+  var afterCost = oneExtraYear - wgaYear;
+  var html = '<p>One extra job a month, at your average of ' + fmt(job) + ' a job:</p>'
+    + '<p class="big">' + fmt(oneExtraYear) + ' a year</p>'
+    + '<p>A year of Word Gets Around at $199 a month is ' + fmt(wgaYear) + '.</p>'
+    + '<p>One extra job a month leaves <b>' + fmt(afterCost) + ' a year after the cost of the service</b> — if the extra job actually comes in.</p>';
+  if (!isNaN(jobs) && jobs > 0) {
+    html += '<p>For scale: at ' + fmt(job) + ' a job and ' + jobs + ' jobs a month, your shop does about ' + fmt(job * jobs) + ' a month in job revenue (your numbers, your estimate).</p>';
+  }
+  if (!isNaN(revs)) {
+    html += '<p>You entered ' + revs + ' Google reviews. The money math above doesn\'t change that — but every extra review is one more reason the next customer picks you over the shop with more of them.</p>';
+  }
+  html += '<p class="fineprint">Estimates only, from the numbers you entered. No specific review count, rating, or number of extra jobs is promised or guaranteed.</p>';
+  out.innerHTML = html;
+  out.style.display = 'block';
+}
+function makeCard() {
+  var biz = document.getElementById('cardBiz').value.trim();
+  var link = document.getElementById('cardLink').value.trim();
+  var phone = document.getElementById('cardPhone').value.trim();
+  var out = document.getElementById('cardOut');
+  if (!biz || !link) { out.style.display = 'block'; document.getElementById('cardBizName').textContent = 'Enter your business name and review link above first.'; document.getElementById('cardQr').removeAttribute('src'); document.getElementById('cardPhoneOut').textContent = ''; return; }
+  document.getElementById('cardBizName').textContent = biz;
+  document.getElementById('cardQr').src = qrUrlFor(link, 220);
+  document.getElementById('cardQr').alt = 'QR code to leave ' + biz + ' a Google review';
+  document.getElementById('cardPhoneOut').textContent = phone ? phone : '';
+  out.style.display = 'block';
+}
+</script>
+</body>
+</html>

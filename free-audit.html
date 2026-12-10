@@ -34,7 +34,7 @@ button:hover{background:#095c42}
 <body>
 <h1>Is your Google page costing you calls?</h1>
 <p>Run a free 60-second audit. Answer what you know — anything you leave blank just gets skipped, nothing gets guessed. New: it also checks whether Google's AI Overview answers cite your business for your service and your city.</p>
-<p class="note">Looking for the DIY kits? <a href="index.html#kits">Same review systems, do-it-yourself — from $19</a>.</p>
+<p class="note">Looking for the DIY kits? <a href="index.html#kits">Same review systems, do-it-yourself — from $19</a>. Need a review link or QR code? <a href="tools.html">Free review tools — link, QR code, calculator, printable card</a>.</p>
 <form id="auditForm">
 <label>Business name <input id="biz" type="text" placeholder="e.g. Smith Plumbing"></label>
 <label>City and state <input id="city" type="text" placeholder="e.g. Springfield, IL"></label>
@@ -58,6 +58,14 @@ button:hover{background:#095c42}
 <label>Number of Google reviews <input id="reviews" type="number" min="0" placeholder="e.g. 12"></label>
 <label>Reviews you have replied to <input id="replied" type="number" min="0" placeholder="e.g. 3"></label>
 <label>Your top local competitor's review count <input id="comp" type="number" min="0" placeholder="e.g. 300"></label>
+<h2>Reviews vs your top 3 competitors</h2>
+<p class="note">Optional — name up to three competitors and how many Google reviews each one shows. Leave any blank and it's skipped; nothing gets guessed.</p>
+<label>Competitor 1 name <input id="c1name" type="text" placeholder="e.g. ABC Plumbing"></label>
+<label>Competitor 1 Google review count <input id="c1count" type="number" min="0" placeholder="e.g. 300"></label>
+<label>Competitor 2 name <input id="c2name" type="text" placeholder="e.g. XYZ Heating &amp; Air"></label>
+<label>Competitor 2 Google review count <input id="c2count" type="number" min="0" placeholder="e.g. 180"></label>
+<label>Competitor 3 name <input id="c3name" type="text" placeholder="e.g. Smith's Garage Doors"></label>
+<label>Competitor 3 Google review count <input id="c3count" type="number" min="0" placeholder="e.g. 95"></label>
 <label>Do you have a website?
 <select id="site"><option value="">Not sure</option><option value="yes">Yes</option><option value="no">No</option></select></label>
 <label>Any posts on your Google profile in the last month?
@@ -127,6 +135,12 @@ document.getElementById('auditForm').addEventListener('submit', function(e){
   var reviews = parseInt(document.getElementById('reviews').value, 10);
   var replied = parseInt(document.getElementById('replied').value, 10);
   var comp = parseInt(document.getElementById('comp').value, 10);
+  var competitors = [];
+  [['c1name','c1count'],['c2name','c2count'],['c3name','c3count']].forEach(function(pair, i){
+    var nm = document.getElementById(pair[0]).value.trim();
+    var ct = parseInt(document.getElementById(pair[1]).value, 10);
+    if (nm || !isNaN(ct)) competitors.push({name: nm || ('Competitor ' + (i + 1)), count: ct});
+  });
   var site = document.getElementById('site').value;
   var posts = document.getElementById('posts').value;
   var hours = document.getElementById('hours').value;
@@ -238,7 +252,28 @@ document.getElementById('auditForm').addEventListener('submit', function(e){
   }
   gaps.forEach(function(g){ html += '<div class="gap">' + g + '</div>'; });
   goods.forEach(function(g){ html += '<div class="good">' + g + '</div>'; });
+  if (competitors.length && !isNaN(reviews)) {
+    html += '<h2>Reviews vs your top 3 competitors</h2><p>You: <b>' + reviews + ' reviews</b>.</p>';
+    competitors.forEach(function(c){
+      if (isNaN(c.count)) { html += '<p>' + c.name + ': review count not entered — skipped.</p>'; return; }
+      var diff = c.count - reviews;
+      if (diff > 0) html += '<p>' + c.name + ': <b>' + c.count + ' reviews</b> — ' + diff + ' ahead of you.</p>';
+      else if (diff < 0) html += '<p>' + c.name + ': <b>' + c.count + ' reviews</b> — you lead by ' + (-diff) + '.</p>';
+      else html += '<p>' + c.name + ': <b>' + c.count + ' reviews</b> — tied with you.</p>';
+    });
+    var leader = competitors.filter(function(c){ return !isNaN(c.count); }).sort(function(a,b){ return b.count - a.count; })[0];
+    if (leader && leader.count > reviews) html += '<p class="note">The gap to close is ' + (leader.count - reviews) + ' reviews behind ' + leader.name + ' — that\'s the shop customers compare you to first.</p>';
+  } else if (competitors.length && isNaN(reviews)) {
+    html += '<h2>Reviews vs your top 3 competitors</h2><p class="note">You entered competitor counts but not your own review count, so there\'s nothing to compare against — fill in your review count and run it again.</p>';
+    competitors.forEach(function(c){
+      html += '<p>' + c.name + ': <b>' + (isNaN(c.count) ? 'count not entered' : c.count + ' reviews') + '</b>.</p>';
+    });
+  }
   if (roadmap.length) {
+    var top3 = roadmap.slice(0, 3);
+    html += '<h2>Your top 3 fixes</h2><p>The three highest-impact fixes from your roadmap — start here.</p><ol class="roadmap">';
+    top3.forEach(function(r){ html += '<li>' + r + '</li>'; });
+    html += '</ol>';
     html += '<h2>Your Growth Roadmap</h2><p>Your fixes above, in order — what moves the needle first. Built only from what you entered.</p><ol class="roadmap">';
     roadmap.forEach(function(r){ html += '<li>' + r + '</li>'; });
     html += '</ol>';
