@@ -337,9 +337,14 @@ function makeCard() {
     { match: /review calculator/i,     event: 'tool-view-calculator' },
     { match: /review card maker/i,     event: 'tool-view-card-maker' }
   ];
-  function countEvent(name) {
+  function countEvent(name, tries) {
+    // GoatCounter loads async; a heading already in view at page load
+    // (Review Link Generator) fires before it is ready — retry briefly
+    // instead of dropping the event.
     if (window.goatcounter && window.goatcounter.count) {
       window.goatcounter.count({ path: name, event: true });
+    } else if ((tries || 0) < 40) {
+      setTimeout(function () { countEvent(name, (tries || 0) + 1); }, 250);
     }
   }
   if ('IntersectionObserver' in window) {
