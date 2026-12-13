@@ -326,5 +326,44 @@ function makeCard() {
   out.style.display = 'block';
 }
 </script>
+<!-- Visit counter (GoatCounter): page visits, tool-section views, audit clicks. No cookies, no personal data. -->
+<script data-goatcounter="https://wordgetsaround.goatcounter.com/count"
+        async src="//gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  var tools = [
+    { match: /review link generator/i, event: 'tool-view-review-link' },
+    { match: /qr code generator/i,     event: 'tool-view-qr-generator' },
+    { match: /review calculator/i,     event: 'tool-view-calculator' },
+    { match: /review card maker/i,     event: 'tool-view-card-maker' }
+  ];
+  function countEvent(name) {
+    if (window.goatcounter && window.goatcounter.count) {
+      window.goatcounter.count({ path: name, event: true });
+    }
+  }
+  if ('IntersectionObserver' in window) {
+    var seen = {};
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        if (!e.isIntersecting) return;
+        var name = e.target.getAttribute('data-wga-tool');
+        if (name && !seen[name]) { seen[name] = true; countEvent(name); }
+      });
+    }, { threshold: 0.4 });
+    document.querySelectorAll('h2, h3').forEach(function (h) {
+      tools.forEach(function (t) {
+        if (t.match.test(h.textContent)) {
+          h.setAttribute('data-wga-tool', t.event);
+          io.observe(h);
+        }
+      });
+    });
+  }
+  document.querySelectorAll('a[href*="free-audit"]').forEach(function (a) {
+    a.addEventListener('click', function () { countEvent('click-free-audit'); });
+  });
+})();
+</script>
 </body>
 </html>
