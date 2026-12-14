@@ -29,12 +29,28 @@ button:hover{background:#095c42}
 .subscribe img{margin:8px auto}
 .note{color:#555;font-size:.9em}
 .roadmap li{margin:12px 0}
+.lookup{border:2px solid #0b6e4f;border-radius:12px;padding:18px;margin:24px 0;background:#f0faf6}
+.lookup button{margin-top:12px}
+.lookup .score{font-size:2em;font-weight:800;color:#0b6e4f}
+.lookup li{margin:8px 0}
+.lookup .pick{display:block;width:100%;text-align:left;background:#fff;color:#1a1a1a;border:1px solid #0b6e4f;margin:8px 0;padding:12px}
+
 </style>
 </head>
 <body>
 <h1>Is your Google page costing you calls?</h1>
 <p>Run a free 60-second audit. Answer what you know — anything you leave blank just gets skipped, nothing gets guessed. New: it also checks whether Google's AI Overview answers cite your business for your service and your city.</p>
 <p class="note">Looking for the DIY kits? <a href="index.html#kits">Same review systems, do-it-yourself — from $19</a>. Need a review link or QR code? <a href="tools.html">Free review tools — link, QR code, calculator, printable card</a>.</p>
+
+<section class="lookup" id="lookup">
+<h2>Start with a name lookup — free, no sign-up</h2>
+<p>Type your business name and city. We check the free public map listing (OpenStreetMap) for your name, address, phone, website, and hours, then score only the real fields that come back. Nothing is guessed, and no email is required — the full audit below works either way.</p>
+<label>Business name <input id="lk-name" type="text" placeholder="e.g. Smith Plumbing" autocomplete="organization"></label>
+<label>City and state <input id="lk-city" type="text" placeholder="e.g. Springfield, IL" autocomplete="address-level2"></label>
+<button type="button" id="lk-btn">Look up my business</button>
+<div id="lk-out" aria-live="polite"></div>
+<p class="note">Honest limits: this checks the public OpenStreetMap listing, not your Google rating or review count. Small shops are often missing from OpenStreetMap — <b>not found here does not mean missing from Google.</b> Use the verify links in the result to check Google, Bing, and Yelp directly, then answer the audit below from what you actually see. Map data © OpenStreetMap contributors (ODbL).</p>
+</section>
 <form id="auditForm">
 <label>Business name <input id="biz" type="text" placeholder="e.g. Smith Plumbing"></label>
 <label>City and state <input id="city" type="text" placeholder="e.g. Springfield, IL"></label>
@@ -374,5 +390,66 @@ else skipped.push('AI visibility: ChatGPT profile (not checked)');
 <!-- Visit counter (GoatCounter): page visits only. No cookies, no personal data. -->
 <script data-goatcounter="https://wordgetsaround.goatcounter.com/count"
         async src="//gc.zgo.at/count.js"></script>
+
+<script>
+(function(){
+var btn=document.getElementById('lk-btn'),out=document.getElementById('lk-out');
+function esc(x){return String(x==null?'':x).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function links(name,city){
+ var q=encodeURIComponent(name+' '+city);
+ return '<p><b>Verify on the listings customers actually check:</b><br>'
+ +'<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/'+q+'">Google Maps</a> · '
+ +'<a target="_blank" rel="noopener" href="https://www.bing.com/maps?q='+q+'">Bing Maps</a> · '
+ +'<a target="_blank" rel="noopener" href="https://www.yelp.com/search?find_desc='+encodeURIComponent(name)+'&find_loc='+encodeURIComponent(city)+'">Yelp</a></p>';
+}
+function gate(name,city){
+ var body=encodeURIComponent('Business name: '+name+'\nCity: '+city+'\nPlease run my free lookup audit.');
+ return '<div class="good"><b>Want the full lookup done for you?</b> Optional — the audit below is free either way, no email needed.'
+ +'<br><a href="mailto:wordgetsaroundreviews@gmail.com?subject=Free%20lookup%20audit&body='+body+'">Email your business name and city</a> and we will check your Google rating, reviews, and competitors by hand.'
+ +'<br>Or get the free checklist: <a target="_blank" rel="noopener" href="https://word-gets-around.kit.com/51fc33d379">Send me the checklist</a> (Kit signup, confirmation email first, unsubscribe anytime).</div>';
+}
+function score(r,name,city){
+ var t=r.extratags||{},a=r.address||{};
+ var checks=[
+  ['Business name on the public map listing', !!r.name, r.name||''],
+  ['Street address', !!(a.house_number&&a.road), [a.house_number,a.road,a.town||a.city,a.state,a.postcode].filter(Boolean).join(', ')],
+  ['Phone number', !!(t.phone||t['contact:phone']), t.phone||t['contact:phone']||''],
+  ['Website', !!(t.website||t['contact:website']), t.website||t['contact:website']||''],
+  ['Opening hours', !!t.opening_hours, t.opening_hours||''],
+  ['Business category', !!(r.category&&r.type), [r.category,r.type].filter(Boolean).join(' / ')]
+ ];
+ var got=checks.filter(function(c){return c[1]}).length;
+ var pct=Math.round(got/checks.length*100);
+ var h='<p class="score">'+pct+'%</p><p><b>Map-listing completeness: '+got+' of '+checks.length+' real fields present</b> for '+esc(r.name||name)+'.</p><ul>';
+ checks.forEach(function(c){h+='<li>'+(c[1]?'✓ ':'✗ ')+esc(c[0])+(c[2]?' — '+esc(c[2]):' — not on the public listing')+'</li>'});
+ h+='</ul><p class="note">Score counts only fields the public listing returned. It is not a Google rating and says nothing about your reviews.</p>';
+ h+=links(name,city)+gate(name,city);
+ out.innerHTML=h;
+ document.getElementById('biz').value=name;
+ document.getElementById('city').value=city;
+ if(t.website||t['contact:website'])document.getElementById('site').value='yes';
+ if(t.opening_hours)document.getElementById('hours').value='yes';
+}
+btn.addEventListener('click',function(){
+ var name=document.getElementById('lk-name').value.trim();
+ var city=document.getElementById('lk-city').value.trim();
+ if(!name||!city){out.innerHTML='<p class="gap">Enter your business name and city first.</p>';return}
+ out.innerHTML='<p>Checking the public map listing…</p>';
+ var url='https://nominatim.openstreetmap.org/search?format=jsonv2&addressdetails=1&extratags=1&limit=5&q='+encodeURIComponent(name+' '+city);
+ fetch(url).then(function(r){return r.json()}).then(function(rows){
+  if(!rows.length){
+   out.innerHTML='<div class="gap"><b>Not found on the public map listing.</b> That does not mean you are missing from Google — small shops are often absent from OpenStreetMap. Check the real listings:</div>'+links(name,city)+gate(name,city);
+   document.getElementById('biz').value=name;document.getElementById('city').value=city;return;
+  }
+  if(rows.length===1){score(rows[0],name,city);return}
+  out.innerHTML='<p><b>Pick your listing:</b></p>'+rows.map(function(r,i){
+   return '<button type="button" class="pick" data-i="'+i+'">'+esc(r.display_name)+'</button>'}).join('');
+  out.querySelectorAll('.pick').forEach(function(b){b.addEventListener('click',function(){score(rows[+b.dataset.i],name,city)})});
+ }).catch(function(){
+  out.innerHTML='<div class="gap">The lookup service did not answer. Nothing was guessed — use the verify links and the audit below.</div>'+links(name,city)+gate(name,city);
+ });
+});
+})();
+</script>
 </body>
 </html>
