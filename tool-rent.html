@@ -1,0 +1,20 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Tool Rent Calculator — Word Gets Around</title>
+<style>body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:20px;line-height:1.5}label{display:flex;justify-content:space-between;gap:12px;margin:10px 0}input{width:110px;font-size:18px;padding:8px}.total{font-size:32px;font-weight:800;margin:20px 0}a.btn{display:block;background:#111;color:#fff;text-align:center;padding:16px;border-radius:10px;text-decoration:none;font-weight:700;margin:12px 0}</style></head>
+<body><h1>Add up your tool rent</h1>
+<p>Type what you actually pay each month. Your numbers only — nothing is sent anywhere, this runs in your browser.</p>
+<div id="rows"></div>
+<div class="total" id="total">$0 / month</div>
+<p id="year"></p>
+<p>Word Gets Around review tools are $0, no sign-up. Done-for-you reviews and posts are $199/month, no contract — a person does the work, not another login to learn.</p>
+<a class="btn" href="https://leviathiam.github.io/tools.html">Use the free tools</a>
+<a class="btn" href="tel:+13092706150">Call (309) 270-6150</a>
+<script>
+const items=["Review software","CRM / pipeline","Email marketing","Scheduling / booking","Website builder / hosting","Social posting tool","Invoicing / payments","SEO / rank tracker","Courses / community","Other subscriptions"];
+const rows=document.getElementById('rows');
+items.forEach(name=>{const l=document.createElement('label');l.innerHTML=name+' <span>$<input type="number" min="0" step="1" placeholder="0"></span>';rows.appendChild(l);});
+function calc(){let t=0;document.querySelectorAll('input').forEach(i=>t+=Number(i.value)||0);
+document.getElementById('total').textContent='$'+t.toLocaleString()+' / month';
+document.getElementById('year').textContent=t?('That is $'+(t*12).toLocaleString()+' a year in tool rent.'):'';}
+rows.addEventListener('input',calc);
+</script></body></html>
