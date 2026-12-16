@@ -99,7 +99,7 @@
     <ul id="r-fix"></ul>
     <div class="offer">
       <div class="price">$199/mo</div>
-      <p>Word Gets Around sets up the asking system that turns your happy customers into reviews like these, answers every review, and posts 8 times a month to your Google and Facebook pages. No contract, cancel anytime, and we never fake a review.</p>
+      <p>Word Gets Around sets up the asking system that asks every customer for a review — never only the happy ones; that's Google's rule and ours, answers every review, and posts 8 times a month to your Google and Facebook pages. No contract, cancel anytime, and we never fake a review.</p>
       <p style="margin-top:8px"><b>wordgetsaroundreviews@gmail.com</b></p>
     </div>
     <p class="foot">Prepared by Word Gets Around from this business's public Google listing. Figures shown are the listing's own numbers at the time of the audit.</p>
@@ -133,11 +133,11 @@ document.getElementById('f').addEventListener('submit', function(e){
   if(count === 0){
     verdict = biz + ' has no Google reviews at all. Every homeowner who searches finds a blank page — and calls the next shop. The good news: starting from zero means the first ten happy customers can change this page completely, fast.';
     found.push('No reviews on the Google listing — nothing for a customer to judge the shop by.');
-    fix.push('Stand up a simple ask system (text + card after each job) so every happy customer gets asked while the good work is fresh.');
+    fix.push('Stand up a simple ask system (text + card after each job) so every customer gets asked while the work is fresh — never only the happy ones; that's Google's rule and ours.');
   } else if(!isNaN(rating) && rating >= 4.5 && count < 25){
     verdict = 'Here\'s the story in one line: ' + biz + ' does work customers rate ' + rating.toFixed(1) + ' stars — and almost nobody knows it, because only ' + count + ' customers ever said so on Google. The quality is proven. The visibility isn\'t. That\'s the cheapest kind of problem in business to fix.';
     found.push('A ' + rating.toFixed(1) + '-star rating on just ' + count + ' reviews — excellent work, barely documented.');
-    fix.push('Ask every happy customer, every time, with a system — not memory. At this rating, volume is the whole game.');
+    fix.push('Ask every customer, every time, with a system — not memory. Never only the happy ones; that's Google's rule and ours. At this rating, volume is the whole game.');
   } else if(!isNaN(rating) && rating < 4.0){
     verdict = biz + ' is sitting at ' + rating.toFixed(1) + ' stars on ' + count + ' reviews. A rating under 4 quietly filters the shop out of most homeowners\' shortlists. The fix isn\'t tricks — it\'s a steady flow of real reviews from the many happy customers who never get asked.';
     found.push('Rating of ' + rating.toFixed(1) + ' stars — below the line most customers use to shortlist a shop.');
