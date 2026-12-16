@@ -1,8 +1,8 @@
 <!DOCTYPE html><html lang="en"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Privacy &amp; Consent/Opt-Out — Word Gets Around</title><meta name="description" content="Plain privacy notes for Word Gets Around: chat cookies, visit counter where present, QR service, free-audit map lookup, and review-ask consent and opt-out.">
+<title>Privacy &amp; Consent/Opt-Out — Word Gets Around</title><meta name="description" content="Plain privacy notes for Word Gets Around: chat cookies, visit counter on every page, QR service, free-audit map lookup, and review-ask consent and opt-out.">
 <link rel="canonical" href="https://wordgetsaroundreviews.com/privacy.html">
 <meta property="og:title" content="Privacy &amp; Consent/Opt-Out — Word Gets Around">
-<meta property="og:description" content="Plain privacy notes for Word Gets Around: chat cookies, visit counter where present, QR service, free-audit map lookup, and review-ask consent and opt-out.">
+<meta property="og:description" content="Plain privacy notes for Word Gets Around: chat cookies, visit counter on every page, QR service, free-audit map lookup, and review-ask consent and opt-out.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://wordgetsaroundreviews.com/privacy.html">
 <meta property="og:site_name" content="Word Gets Around">
@@ -16,8 +16,8 @@
 <h2>Chat widget (tawk.to)</h2>
 <p>Many public pages on this site load a tawk.to live-chat widget; pages without the widget (including this privacy page and the individual audit packet pages) do not load it. Where present, that widget may set its own cookies and receives the messages you send in chat. This site's own pages do not set cookies. Chat is not staffed around the clock; for a faster answer, call or text (309) 270-6150.</p>
 
-<h2>Visit counter (GoatCounter), where present</h2>
-<p>Some pages count page visits with GoatCounter. Visits are counted only where that counter is present on the page — not on every page. On the free-tools page the counter also records tool-section views and audit clicks as events. The counter does not use cookies. The tool-rent calculator page has no visit counter, and its numbers stay in your browser.</p>
+<h2>Visit counter (GoatCounter), every page</h2>
+<p>Every page on this site counts page visits with GoatCounter. The counter also records key clicks as events — call links, booking links, checkout and $99 Fix-Up links, free-audit links, free-audit lookup and completion, and free-tool generate/copy actions — along with which page the click happened on, and a source tag when you arrive through a QR code link. It records that the click happened, not who you are: nothing you type into the audit, lookup, or tools is sent to the counter, and the counter does not use cookies. The tool-rent calculator numbers stay in your browser.</p>
 
 <h2>QR codes (api.qrserver.com)</h2>
 <p>Some QR images on this site are drawn by a QR service (api.qrserver.com) from the encoded link, so that link is sent to that service when the image loads; other QR images are built into the page itself and send nothing to a QR service. The free QR code maker and review card maker send the review link you enter to that QR service to draw the code. Do not put private information in a link you turn into a QR code.</p>
@@ -32,4 +32,57 @@
 <p>We do not buy, fake, or filter reviews, and we do not ask only happy customers. We do not cold-text or use bought lists for review asks. Shop-provided customer contact details are never sold, shared, or posted, and are used only to ask for a review or reply to one.</p>
 
 <footer>Word Gets Around, run by Garry Younker in Illinois. <a href="https://wordgetsaroundreviews.com/">Home</a> · <a href="https://wordgetsaroundreviews.com/free-audit.html">Free audit</a> · <a href="https://wordgetsaroundreviews.com/tools.html">Free tools</a> · (309) 270-6150</footer>
-</div></body></html>
+</div><!-- Visit counter (GoatCounter, every page): page visits plus key clicks
+     (call, booking, checkout, free-audit, tool use) as events. No cookies,
+     no personal data; nothing you type is sent to the counter. The chat
+     widget may set its own cookies. See privacy.html. -->
+<script data-goatcounter="https://wordgetsaround.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  var slug = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
+  var queue = [], tries = 0;
+  function flush() {
+    if (window.goatcounter && window.goatcounter.count) {
+      while (queue.length) window.goatcounter.count({ path: queue.shift(), event: true });
+    } else if (tries++ < 40) { setTimeout(flush, 250); }
+  }
+  function ev(name) { queue.push(name); flush(); }
+  var src = new URLSearchParams(location.search).get('src');
+  if (src) ev('src-' + src.replace(/[^a-zA-Z0-9-]/g, '').slice(0, 60));
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (a) {
+      var h = a.getAttribute('href') || '';
+      if (h.indexOf('tel:') === 0) ev('click-tel-' + slug);
+      else if (h.indexOf('calendly.com') > -1) ev('click-calendly-' + slug);
+      else if (/(^|\/)pay99(\?|$)/.test(h)) ev('click-pay99-' + slug);
+      else if (h.indexOf('paypal.com') > -1) ev('click-checkout-paypal-' + slug);
+      else if (h.indexOf('gumroad.com') > -1 || h.indexOf('myshopify.com') > -1) ev('click-checkout-store-' + slug);
+      else if (h.indexOf('free-audit') > -1 && slug !== 'free-audit') ev('click-free-audit-' + slug);
+      if (a.id === 'qrDownload') ev('tool-download-qr');
+    }
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (b) {
+      var oc = b.getAttribute('onclick') || '';
+      if (oc.indexOf('makeLink') > -1) ev('tool-generate-review-link');
+      else if (oc.indexOf('makeQR') > -1) ev('tool-generate-qr');
+      else if (oc.indexOf('calcROI') > -1) ev('tool-generate-calculator');
+      else if (oc.indexOf('makeCard') > -1) ev('tool-generate-card');
+      else if (oc.indexOf('copyLink') > -1) ev('tool-copy-link');
+      else if (oc.indexOf('window.print') > -1) ev('tool-print-card');
+      if (b.id === 'lk-btn') { ev('free-audit-lookup'); window.__wgaLookup = true; }
+    }
+  }, true);
+  var form = document.getElementById('auditForm');
+  if (form) form.addEventListener('submit', function () { ev('free-audit-complete'); });
+  var out = document.getElementById('lk-out');
+  if (out && 'MutationObserver' in window) {
+    new MutationObserver(function () {
+      if (window.__wgaLookup && out.textContent && out.textContent.indexOf('Checking the public') === -1) {
+        window.__wgaLookup = false; ev('free-audit-lookup-result');
+      }
+    }).observe(out, { childList: true });
+  }
+})();
+</script>
+</body></html>

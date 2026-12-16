@@ -10,13 +10,13 @@
 <meta property="og:site_name" content="Word Gets Around">
 <style>body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:20px;line-height:1.5}label{display:flex;justify-content:space-between;gap:12px;margin:10px 0}input{width:110px;font-size:18px;padding:8px}.total{font-size:32px;font-weight:800;margin:20px 0}a.btn{display:block;background:#111;color:#fff;text-align:center;padding:16px;border-radius:10px;text-decoration:none;font-weight:700;margin:12px 0}</style></head>
 <body><h1>Add up your tool rent</h1>
-<p>Type what you actually pay each month. Your numbers stay in your browser — the calculator sends nothing, and this page has no visit counter. The chat widget (tawk.to) may set its own cookies. See Privacy &amp; consent/opt-out linked below.</p>
+<p>Type what you actually pay each month. Your numbers stay in your browser — the calculator sends your numbers nowhere; page visits and key clicks on this page are counted by GoatCounter, which uses no cookies. The chat widget (tawk.to) may set its own cookies. See Privacy &amp; consent/opt-out linked below.</p>
 <div id="rows"></div>
 <div class="total" id="total">$0 / month</div>
 <p id="year"></p>
 <p>Word Gets Around review tools are $0, no sign-up. Done-for-you reviews and posts are $199/month, no contract — a person does the work, not another login to learn.</p>
 <a class="btn" href="https://wordgetsaroundreviews.com/tools.html">Use the free tools</a>
-<p style="text-align:center"><img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fwordgetsaroundreviews.com%2Ftools.html" alt="QR code — scan to open the free Word Gets Around review tools" width="180" height="180" style="background:#ffffff;padding:8px;border-radius:8px"><br>Scan to open the free tools: <a href="https://wordgetsaroundreviews.com/tools.html">wordgetsaroundreviews.com/tools.html</a></p>
+<p style="text-align:center"><img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=https%3A%2F%2Fwordgetsaroundreviews.com%2Ftools.html%3Fsrc%3Dqr-tool-rent" alt="QR code — scan to open the free Word Gets Around review tools" width="180" height="180" style="background:#ffffff;padding:8px;border-radius:8px"><br>Scan to open the free tools: <a href="https://wordgetsaroundreviews.com/tools.html">wordgetsaroundreviews.com/tools.html</a></p>
 <a class="btn" href="tel:+13092706150">Call (309) 270-6150</a>
 <script>
 const items=["Review software","CRM / pipeline","Email marketing","Scheduling / booking","Website builder / hosting","Social posting tool","Invoicing / payments","SEO / rank tracker","Courses / community","Other subscriptions"];
@@ -26,7 +26,7 @@ function calc(){let t=0;document.querySelectorAll('input').forEach(i=>t+=Number(
 document.getElementById('total').textContent='$'+t.toLocaleString()+' / month';
 document.getElementById('year').textContent=t?('That is $'+(t*12).toLocaleString()+' a year in tool rent.'):'';}
 rows.addEventListener('input',calc);
-</script><p style="max-width:820px;margin:24px auto;padding:0 20px;font-size:.9rem;font-family:Arial,sans-serif"><a href="https://wordgetsaroundreviews.com/privacy.html">Privacy &amp; consent/opt-out</a> — chat widget may set cookies where present; some QR images are drawn by a QR service (api.qrserver.com) from the encoded link; page visits are counted only where a visit counter is present on the page.</p>
+</script><p style="max-width:820px;margin:24px auto;padding:0 20px;font-size:.9rem;font-family:Arial,sans-serif"><a href="https://wordgetsaroundreviews.com/privacy.html">Privacy &amp; consent/opt-out</a> — chat widget may set cookies where present; some QR images are drawn by a QR service (api.qrserver.com) from the encoded link; page visits and key clicks (calls, booking, checkout, free-audit and tool use) are counted on every page by GoatCounter, which uses no cookies.</p>
 <!-- tawk.to live chat (free) -->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
@@ -40,4 +40,57 @@ s0.parentNode.insertBefore(s1,s0);
 })();
 </script>
 <div style="max-width:760px;margin:28px auto;padding:20px 22px;border:2px solid #f5a623;border-radius:14px;text-align:center;font-family:inherit"><strong>$9 Mini Review Reply Pack</strong> — 25 ready-to-personalize replies for 5-star, 4-star, 1-star, no-comment, and complaint reviews, plus QR review-card setup. <a href="https://wordgetsaround.gumroad.com/l/rjjpld"><strong>Get it for $9 →</strong></a></div>
+<!-- Visit counter (GoatCounter, every page): page visits plus key clicks
+     (call, booking, checkout, free-audit, tool use) as events. No cookies,
+     no personal data; nothing you type is sent to the counter. The chat
+     widget may set its own cookies. See privacy.html. -->
+<script data-goatcounter="https://wordgetsaround.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
+<script>
+(function () {
+  var slug = (location.pathname.split('/').pop() || 'index.html').replace(/\.html$/, '') || 'index';
+  var queue = [], tries = 0;
+  function flush() {
+    if (window.goatcounter && window.goatcounter.count) {
+      while (queue.length) window.goatcounter.count({ path: queue.shift(), event: true });
+    } else if (tries++ < 40) { setTimeout(flush, 250); }
+  }
+  function ev(name) { queue.push(name); flush(); }
+  var src = new URLSearchParams(location.search).get('src');
+  if (src) ev('src-' + src.replace(/[^a-zA-Z0-9-]/g, '').slice(0, 60));
+  document.addEventListener('click', function (e) {
+    var a = e.target.closest ? e.target.closest('a[href]') : null;
+    if (a) {
+      var h = a.getAttribute('href') || '';
+      if (h.indexOf('tel:') === 0) ev('click-tel-' + slug);
+      else if (h.indexOf('calendly.com') > -1) ev('click-calendly-' + slug);
+      else if (/(^|\/)pay99(\?|$)/.test(h)) ev('click-pay99-' + slug);
+      else if (h.indexOf('paypal.com') > -1) ev('click-checkout-paypal-' + slug);
+      else if (h.indexOf('gumroad.com') > -1 || h.indexOf('myshopify.com') > -1) ev('click-checkout-store-' + slug);
+      else if (h.indexOf('free-audit') > -1 && slug !== 'free-audit') ev('click-free-audit-' + slug);
+      if (a.id === 'qrDownload') ev('tool-download-qr');
+    }
+    var b = e.target.closest ? e.target.closest('button') : null;
+    if (b) {
+      var oc = b.getAttribute('onclick') || '';
+      if (oc.indexOf('makeLink') > -1) ev('tool-generate-review-link');
+      else if (oc.indexOf('makeQR') > -1) ev('tool-generate-qr');
+      else if (oc.indexOf('calcROI') > -1) ev('tool-generate-calculator');
+      else if (oc.indexOf('makeCard') > -1) ev('tool-generate-card');
+      else if (oc.indexOf('copyLink') > -1) ev('tool-copy-link');
+      else if (oc.indexOf('window.print') > -1) ev('tool-print-card');
+      if (b.id === 'lk-btn') { ev('free-audit-lookup'); window.__wgaLookup = true; }
+    }
+  }, true);
+  var form = document.getElementById('auditForm');
+  if (form) form.addEventListener('submit', function () { ev('free-audit-complete'); });
+  var out = document.getElementById('lk-out');
+  if (out && 'MutationObserver' in window) {
+    new MutationObserver(function () {
+      if (window.__wgaLookup && out.textContent && out.textContent.indexOf('Checking the public') === -1) {
+        window.__wgaLookup = false; ev('free-audit-lookup-result');
+      }
+    }).observe(out, { childList: true });
+  }
+})();
+</script>
 </body></html>
