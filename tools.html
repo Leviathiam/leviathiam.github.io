@@ -144,7 +144,7 @@
         <input id="reviewCount" type="number" min="0" placeholder="e.g. 12">
         <button type="button" onclick="calcROI()">Run the numbers</button>
         <div class="out" id="calcOut"></div>
-        <p class="fineprint"><b>One extra $1,200 job covers about six months. Two cover the year.</b> At $199 a month, a typical $1,200 job covers about six months; two such jobs — or four $600 plumbing calls — cover the year. Those are typical job prices, not a guarantee.</p>
+        <p class="fineprint"><b>One extra $1,200 job covers about six months. Two cover the year.</b> At $199 a month, a $1,200 job covers about six months; two such jobs — or four $600 plumbing calls — cover the year. Job prices vary; not a guarantee.</p>
       </div>
 
       <div class="tool" id="card-tool">
@@ -310,7 +310,7 @@ function calcROI() {
   if (!isNaN(jobs) && jobs > 0) {
     html += '<p>For scale: at ' + fmt(job) + ' a job and ' + jobs + ' jobs a month, your shop does about ' + fmt(job * jobs) + ' a month in job revenue (your numbers, your estimate).</p>';
   }
-  if (!isNaN(revs)) {
+  if (!isNaN(revs) && revs >= 0) {
     html += '<p>You entered ' + revs + ' Google reviews. The money math above doesn\'t change that — but every extra review is one more reason the next customer picks you over the shop with more of them.</p>';
   }
   html += '<p class="fineprint">Estimates only, from the numbers you entered. No specific review count, rating, or number of extra jobs is promised or guaranteed.</p>';

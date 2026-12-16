@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Audit Generator — Word Gets Around (Internal)</title>
+<meta name="robots" content="noindex, nofollow">
 <style>
   :root{--navy:#10243e;--navy2:#0b1a2e;--amber:#f2a81d;--amber-d:#d18f0e;--ink:#1c2733;--muted:#5a6a7a;--line:#dde5ec;--soft:#f4f7fa;--red:#b3372c;--green:#1e7d43}
   *{margin:0;padding:0;box-sizing:border-box}
@@ -98,8 +99,9 @@
     <h3>What we'd fix first</h3>
     <ul id="r-fix"></ul>
     <div class="offer">
-      <div class="price">$199/mo</div>
-      <p>We set up the scripts, card, review link + QR, and follow-up sequence for your shop. You send the text from your own phone — about 10 seconds, from the number your customers know — or provide customer emails and we send the email asks. Every customer gets asked, never only the happy ones; that's Google's rule and ours. No cold texting and no bought lists. 8 posts total a month (4 Google + 4 Facebook), new reviews answered within 2 business days (1–3-star replies get your approval first), backlog up to 100 answered paced 10–15 a day newest first, one-page report by the 5th, and a weekly profile check with fixes where access allows. Capacity is capped at 10 active $199 clients; after that, new shops go on a waitlist. Added locations are $99/month each — email wordgetsaroundreviews@gmail.com to add one. No contract, cancel anytime, and we never fake a review.</p>
+      <div class="price">$99 Fix-Up first</div>
+      <p>One-time $99 Fix-Up: Google profile cleanup, link fix, posts restarted, and review link + QR within 48 hours after manager access is granted. Up to 100 unanswered reviews answered, paced 10–15 a day, newest first, each personal. Over 100 unanswered? Email first for a quote — don't pay yet. If manager access isn't granted within 14 days, we refund the $99 or hold it at your choice.</p>
+      <p>Then, if it looks good, $199/mo done-for-you: we set up the scripts, card, review link + QR, and follow-up sequence for your shop. You send the text from your own phone — about 10 seconds, from the number your customers know — or provide customer emails and we send the email asks. Every customer gets asked, never only the happy ones; that\'s Google\'s rule and ours. No cold texting and no bought lists. 8 posts total a month (4 Google + 4 Facebook), new reviews answered within 2 business days (1–3-star replies get your approval first), backlog up to 100 answered paced 10–15 a day newest first, one-page report by the 5th, and a weekly profile check with fixes where access allows. Capacity is capped at 10 active $199 clients; after that, new shops go on a waitlist. Added locations are $99/month each — email wordgetsaroundreviews@gmail.com to add one. No contract, cancel anytime, and we never fake a review.</p>
       <p style="margin-top:8px"><b>wordgetsaroundreviews@gmail.com</b></p>
     </div>
     <p class="foot">Prepared by Word Gets Around from this business's public Google listing. Figures shown are the listing's own numbers at the time of the audit.</p>
@@ -129,15 +131,16 @@ document.getElementById('f').addEventListener('submit', function(e){
   document.getElementById('r-gap').textContent = comp ? gap.toLocaleString() : '—';
 
   var found = [], fix = [], verdict = '';
+  var esc = function(x){ return String(x).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'); }; biz = esc(biz); comp = esc(comp);
 
   if(count === 0){
-    verdict = biz + ' has no Google reviews at all. Every homeowner who searches finds a blank page — and calls the next shop. The good news: starting from zero means the first ten happy customers can change this page completely, fast.';
+    verdict = biz + ' has no Google reviews at all. Every homeowner who searches finds a blank page — and calls the next shop. The good news: starting from zero means asking every customer from here can change this page.';
     found.push('No reviews on the Google listing — nothing for a customer to judge the shop by.');
-    fix.push('Stand up a simple ask system (text + card after each job) so every customer gets asked while the work is fresh — never only the happy ones; that's Google's rule and ours.');
+    fix.push('Stand up a simple ask system (text + card after each job) so every customer gets asked while the work is fresh — never only the happy ones; that\'s Google\'s rule and ours.');
   } else if(!isNaN(rating) && rating >= 4.5 && count < 25){
     verdict = 'Here\'s the story in one line: ' + biz + ' does work customers rate ' + rating.toFixed(1) + ' stars — and almost nobody knows it, because only ' + count + ' customers ever said so on Google. The quality is proven. The visibility isn\'t. That\'s the cheapest kind of problem in business to fix.';
     found.push('A ' + rating.toFixed(1) + '-star rating on just ' + count + ' reviews — excellent work, barely documented.');
-    fix.push('Ask every customer, every time, with a system — not memory. Never only the happy ones; that's Google's rule and ours. At this rating, volume is the whole game.');
+    fix.push('Ask every customer, every time, with a system — not memory. Never only the happy ones; that\'s Google\'s rule and ours. At this rating, volume is the whole game.');
   } else if(!isNaN(rating) && rating < 4.0){
     verdict = biz + ' is sitting at ' + rating.toFixed(1) + ' stars on ' + count + ' reviews. A rating under 4 quietly filters the shop out of most homeowners\' shortlists. The fix isn\'t tricks — it\'s a steady flow of real reviews from the many happy customers who never get asked.';
     found.push('Rating of ' + rating.toFixed(1) + ' stars — below the line most customers use to shortlist a shop.');
