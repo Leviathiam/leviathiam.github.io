@@ -102,7 +102,7 @@
 <section>
   <div class="wrap">
     <h2>The tools</h2>
-    <p class="lede">Use one, use all four. If you'd rather have us run the whole thing for you, that's the $199-a-month service — but these are yours free either way.</p>
+    <p class="lede">Use one, use all four. If you'd rather have us run the whole thing for you, that's the $199-a-month service for one location ($99/mo per added location): 8 posts a month total, new reviews answered within 2 business days, capped at 10 active clients — but these are yours free either way.</p>
     <div class="grid">
 
       <div class="tool" id="link-tool">
@@ -306,7 +306,7 @@ function calcROI() {
   var html = '<p>One extra job a month, at your average of ' + fmt(job) + ' a job:</p>'
     + '<p class="big">' + fmt(oneExtraYear) + ' a year</p>'
     + '<p>A year of Word Gets Around at $199 a month is ' + fmt(wgaYear) + '.</p>'
-    + '<p>One extra job a month leaves <b>' + fmt(afterCost) + ' a year after the cost of the service</b> — if the extra job actually comes in.</p>';
+    + (afterCost >= 0 ? '<p>One extra job a month leaves <b>' + fmt(afterCost) + ' a year after the cost of the service</b> — if the extra job actually comes in.</p>' : '<p>One extra job a month at that value does not cover the service by itself — it would take about ' + Math.ceil(wgaYear / job) + ' extra jobs a year to cover it.</p>');
   if (!isNaN(jobs) && jobs > 0) {
     html += '<p>For scale: at ' + fmt(job) + ' a job and ' + jobs + ' jobs a month, your shop does about ' + fmt(job * jobs) + ' a month in job revenue (your numbers, your estimate).</p>';
   }
