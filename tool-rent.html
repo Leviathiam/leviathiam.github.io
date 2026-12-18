@@ -1,4 +1,13 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<!doctype html><html lang="en"><head>
+<!-- Google Analytics (GA4) -->
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-S8WE5L7G5C"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-S8WE5L7G5C');
+</script>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Tool Rent Calculator — Word Gets Around</title>
 <link rel="canonical" href="https://wordgetsaroundreviews.com/tool-rent.html">
 <meta name="description" content="Add up what you actually pay each month for review tools. Your numbers stay in your browser. Word Gets Around free tools are $0, no sign-up; done-for-you reviews and posts $199/month, no contract.">
@@ -10,7 +19,7 @@
 <meta property="og:site_name" content="Word Gets Around">
 <style>body{font-family:system-ui,sans-serif;max-width:640px;margin:0 auto;padding:20px;line-height:1.5}label{display:flex;justify-content:space-between;gap:12px;margin:10px 0}input{width:110px;font-size:18px;padding:8px}.total{font-size:32px;font-weight:800;margin:20px 0}a.btn{display:block;background:#111;color:#fff;text-align:center;padding:16px;border-radius:10px;text-decoration:none;font-weight:700;margin:12px 0}</style></head>
 <body><h1>Add up your tool rent</h1>
-<p>Type what you actually pay each month. Your numbers stay in your browser — the calculator sends your numbers nowhere; page visits and key clicks on this page are counted by GoatCounter, which uses no cookies. The chat widget (tawk.to) may set its own cookies. See Privacy &amp; consent/opt-out linked below.</p>
+<p>Type what you actually pay each month. Your numbers stay in your browser — the calculator sends your numbers nowhere; page visits and key clicks on this page are counted by GoatCounter (no cookies) and Google Analytics, which may set cookies. The chat widget (tawk.to) may set its own cookies. See Privacy &amp; consent/opt-out linked below.</p>
 <div id="rows"></div>
 <div class="total" id="total">$0 / month</div>
 <p id="year"></p>
@@ -26,7 +35,7 @@ function calc(){let t=0;document.querySelectorAll('input').forEach(i=>t+=Number(
 document.getElementById('total').textContent='$'+t.toLocaleString()+' / month';
 document.getElementById('year').textContent=t?('That is $'+(t*12).toLocaleString()+' a year in tool rent.'):'';}
 rows.addEventListener('input',calc);
-</script><p style="max-width:820px;margin:24px auto;padding:0 20px;font-size:.9rem;font-family:Arial,sans-serif"><a href="https://wordgetsaroundreviews.com/privacy.html">Privacy &amp; consent/opt-out</a> — chat widget may set cookies where present; some QR images are drawn by a QR service (api.qrserver.com) from the encoded link; page visits and key clicks (calls, booking, checkout, free-audit and tool use) are counted on every page by GoatCounter, which uses no cookies.</p>
+</script><p style="max-width:820px;margin:24px auto;padding:0 20px;font-size:.9rem;font-family:Arial,sans-serif"><a href="https://wordgetsaroundreviews.com/privacy.html">Privacy &amp; consent/opt-out</a> — chat widget may set cookies where present; some QR images are drawn by a QR service (api.qrserver.com) from the encoded link; page visits and key clicks (calls, booking, checkout, free-audit and tool use) are counted on every page by GoatCounter (no cookies) and Google Analytics, which may set cookies.</p>
 <!-- tawk.to live chat (free) -->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
