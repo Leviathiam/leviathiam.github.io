@@ -78,6 +78,15 @@
     .compliance-box p{font-size:.9rem;margin-bottom:0}
     .site-footer{background:var(--footer-bg);border-top:1px solid var(--border);padding:28px 20px;text-align:center;font-size:.88rem;color:var(--muted)}
     .footer-links{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 24px;margin-bottom:12px}
+    .hero-note{text-align:center;color:var(--muted);font-size:.95rem;margin-top:16px}
+    @media (max-width:640px){
+      .hero{padding:28px 8px 44px}
+      .eyebrow{margin-bottom:14px}
+      .hero h1{margin-bottom:14px}
+      .hero-sub{margin-bottom:24px}
+      .hero-actions{padding-right:68px}
+      .btn-primary,.btn-secondary{padding-left:20px;padding-right:20px}
+    }
   </style>
 </head>
 <body>
@@ -97,6 +106,7 @@
       <a href="https://wordgetsaroundreviews.com/bundles-39.html" class="btn-primary">See $39 Trade Bundles</a>
       <a href="https://wordgetsaroundreviews.com/free-audit.html" class="btn-secondary">Get Your Free 10-Point Audit</a>
     </div>
+    <p class="hero-note"><strong>Your free audit includes 3 sample replies drafted free</strong> — real replies to your actual reviews.</p>
     <div class="trust-strip"><span>One-time options</span><span>Ask every customer — no review gating</span><span>Built for real contractors</span></div>
   </div></section>
   <section id="options" class="section"><div class="container">
@@ -155,6 +165,7 @@
 <!-- tawk.to live chat (free) -->
 <script type="text/javascript">
 var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+Tawk_API.customStyle={visibility:{desktop:{position:'br',xOffset:16,yOffset:16},mobile:{position:'br',xOffset:10,yOffset:10}}};
 (function(){
 var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
 s1.async=true;
