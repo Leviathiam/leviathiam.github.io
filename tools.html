@@ -12,8 +12,8 @@
 
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Free Review Tools — Word Gets Around</title>
-<meta name="description" content="Four free tools for home-service shops with one location or multiple locations: a Google review link generator, a review QR code generator, a review calculator, and a printable review card maker. No sign-up. Tools run in your browser; the QR and card makers send only your review link to a QR image service to draw the code.">
+<title>Free Google Review Tools for Home-Service Businesses | Word Gets Around</title>
+<meta name="description" content="Free Google review tools for home-service businesses: review link and QR builders, reply helpers, and a free audit with 3 sample replies drafted free.">
 <meta property="og:title" content="Free Review Tools — Word Gets Around">
 <meta property="og:description" content="Free review link generator, QR code generator, review calculator, and printable review card maker for home-service shops. No sign-up.">
 <meta property="og:type" content="website">
@@ -86,6 +86,7 @@
     #cardPreview .review-card{border:2px solid #000;max-width:100%}
   }
 </style>
+<script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wordgetsaroundreviews.com/#org", "name": "Word Gets Around", "url": "https://wordgetsaroundreviews.com/", "email": "garry@wordgetsaroundreviews.com", "telephone": "+1-309-270-6150", "areaServed": {"@type": "Country", "name": "United States"}, "description": "Done-for-you Google and Facebook review replies and posts for home-service businesses. Every review answered. Every customer asked.", "sameAs": ["https://www.instagram.com/word_getsaround/", "https://www.pinterest.com/wordgetsaroundkits/", "https://www.youtube.com/@WordGetsAround-s1s", "https://x.com/WordGetsAround7", "https://www.linkedin.com/in/garry-younker-77419037/", "https://wordgetsaround.gumroad.com/"]}, {"@type": "Service", "name": "$99 Review Fix-Up", "serviceType": "Google and Facebook review reply service", "provider": {"@id": "https://wordgetsaroundreviews.com/#org"}, "areaServed": {"@type": "Country", "name": "United States"}, "description": "One-time per location: up to 100 unanswered reviews answered, worst reviews first, paced 10-15 per day. Work starts within 48 hours after manager access.", "offers": {"@type": "Offer", "price": "99", "priceCurrency": "USD", "url": "https://wordgetsaroundreviews.com/fix-up-99.html"}}]}</script>
 </head>
 <body>
 
@@ -136,7 +137,7 @@
         <input id="qrUrl" type="url" placeholder="https://search.google.com/local/writereview?placeid=..." autocomplete="off">
         <button type="button" onclick="makeQR()">Make my QR code</button>
         <div class="out" id="qrOut">
-          <img class="qrimg" id="qrImg" src="" alt="QR code for your review link" width="300" height="300">
+          <img loading="lazy" decoding="async" class="qrimg" id="qrImg" src="" alt="QR code for your review link" width="300" height="300">
           <p style="text-align:center"><a id="qrDownload" href="#" download="review-qr.png">Download QR code (PNG)</a></p>
           <p class="fineprint">Test it with your own phone camera before you print a stack — it should open your review page straight away.</p>
         </div>
@@ -172,7 +173,7 @@
               <div class="bizname" id="cardBizName"></div>
               <div class="ask">Please leave us a Google review</div>
               <p style="color:var(--muted);font-size:.92rem;margin:0">Scan with your phone camera to open the review page.</p>
-              <img class="qrimg" id="cardQr" src="" alt="QR code to leave a Google review" width="220" height="220">
+              <img loading="lazy" decoding="async" class="qrimg" id="cardQr" src="" alt="QR code to leave a Google review" width="220" height="220">
               <div class="phone" id="cardPhoneOut"></div>
             </div>
           </div>
@@ -249,7 +250,7 @@
       <a class="btn btn-amber" href="https://calendly.com/wordgetsaroundreviews/30min" target="_blank" rel="noopener">Book a Free Audit Call</a>
     </div>
     <p style="text-align:center;margin-top:14px">Or call or text: <a href="tel:+13092706150" style="color:#fff;font-weight:700">309-270-6150</a></p>
-    <div style="text-align:center;margin-top:18px"><img src="images/qr-tools.svg" alt="QR code — scan to run the free Word Gets Around audit" width="180" height="180" style="background:#ffffff;padding:8px;border-radius:8px"><p style="margin-top:8px">Scan to run the free audit: <a href="https://wordgetsaroundreviews.com/free-audit.html" style="color:#fff;font-weight:700">wordgetsaroundreviews.com/free-audit.html</a></p></div>
+    <div style="text-align:center;margin-top:18px"><img loading="lazy" decoding="async" src="images/qr-tools.svg" alt="QR code — scan to run the free Word Gets Around audit" width="180" height="180" style="background:#ffffff;padding:8px;border-radius:8px"><p style="margin-top:8px">Scan to run the free audit: <a href="https://wordgetsaroundreviews.com/free-audit.html" style="color:#fff;font-weight:700">wordgetsaroundreviews.com/free-audit.html</a></p></div>
   </div>
 </div>
 
@@ -451,5 +452,11 @@ s0.parentNode.insertBefore(s1,s0);
   }
 })();
 </script>
+<nav aria-label="Word Gets Around services" style="max-width:900px;margin:32px auto;padding:16px;text-align:center;font-size:15px;line-height:2">
+<a href="https://wordgetsaroundreviews.com/">Google review reply service</a> ·
+<a href="https://wordgetsaroundreviews.com/free-audit.html">Free Google review audit</a> ·
+<a href="https://wordgetsaroundreviews.com/tools.html">Free review tools</a> ·
+<a href="https://wordgetsaroundreviews.com/fix-up-99.html">$99 Review Fix-Up</a>
+</nav>
 </body>
 </html>
