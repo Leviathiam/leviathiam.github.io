@@ -44,11 +44,33 @@ button:hover{background:#095c42}
 .lookup li{margin:8px 0}
 .lookup .pick{display:block;width:100%;text-align:left;background:#fff;color:#1a1a1a;border:1px solid #0b6e4f;margin:8px 0;padding:12px}
 
+
+/* Micro-interactions (Dec 21): pen underline, arrow relay, button-to-Sent.
+   Pure CSS + tiny JS; respects prefers-reduced-motion. */
+.pen{position:relative;white-space:nowrap}
+.pen::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:999px;background:currentColor;opacity:.28;transform:scaleX(0);transform-origin:left center;animation:pen-draw .9s cubic-bezier(.22,1.4,.36,1) .35s forwards}
+@keyframes pen-draw{to{transform:scaleX(1)}}
+.arrow-relay{position:relative;overflow:hidden;padding-right:52px!important;transition:background .2s ease,transform .15s ease}
+.arrow-relay::before,.arrow-relay::after{content:"\2192";position:absolute;right:20px;top:50%;font-weight:800;line-height:1;transition:transform .38s cubic-bezier(.22,1.4,.36,1),opacity .3s ease}
+.arrow-relay::before{transform:translateY(-50%)}
+.arrow-relay::after{transform:translate(-18px,14px);opacity:0}
+.arrow-relay:hover::before,.arrow-relay:focus-visible::before,.arrow-relay:active::before{transform:translate(18px,-26px);opacity:0}
+.arrow-relay:hover::after,.arrow-relay:focus-visible::after,.arrow-relay:active::after{transform:translateY(-50%);opacity:1}
+.arrow-relay:active{transform:scale(.98)}
+.sent-btn{transition:background .35s ease,transform .15s ease}
+.sent-btn:active{transform:scale(.99)}
+.sent-btn .sent-label{display:inline-block;transition:opacity .18s ease,transform .18s ease}
+.sent-btn.is-sending .sent-label{opacity:0;transform:translateY(6px)}
+.sent-btn.is-sent{background:#15803d!important}
+@media (prefers-reduced-motion:reduce){
+ .pen::after{animation:none;transform:scaleX(1)}
+ .arrow-relay::before,.arrow-relay::after,.sent-btn,.sent-btn .sent-label{transition:none}
+}
 </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wordgetsaroundreviews.com/#org", "name": "Word Gets Around", "url": "https://wordgetsaroundreviews.com/", "email": "garry@wordgetsaroundreviews.com", "telephone": "+1-309-270-6150", "areaServed": {"@type": "Country", "name": "United States"}, "description": "Done-for-you Google and Facebook review replies and posts for home-service businesses. Every review answered. Every customer asked.", "sameAs": ["https://www.instagram.com/word_getsaround/", "https://www.pinterest.com/wordgetsaroundkits/", "https://www.youtube.com/@WordGetsAround-s1s", "https://x.com/WordGetsAround7", "https://www.linkedin.com/in/garry-younker-77419037/", "https://wordgetsaround.gumroad.com/"]}, {"@type": "Service", "name": "$99 Review Fix-Up", "serviceType": "Google and Facebook review reply service", "provider": {"@id": "https://wordgetsaroundreviews.com/#org"}, "areaServed": {"@type": "Country", "name": "United States"}, "description": "One-time per location: up to 100 unanswered reviews answered, worst reviews first, paced 10-15 per day. Work starts within 48 hours after manager access.", "offers": {"@type": "Offer", "price": "99", "priceCurrency": "USD", "url": "https://wordgetsaroundreviews.com/fix-up-99.html"}}]}</script>
 </head>
 <body>
-<h1>Is your Google page costing you calls?</h1>
+<h1>Is your Google page <span class="pen">costing you calls?</span></h1>
 <p><b>See who search names in your town, and get your first fix free.</b></p>
 <p><b>Your free 10-Point Audit includes 3 sample replies drafted free</b> — real replies to your actual reviews. Read them first.</p>
 <p>Your referrals check you on Google before they call. BrightLocal's 2026 survey of 1,002 U.S. consumers found 89% expect a reply to a review, 80% are more likely to use a business that answers every review, and 74% care mainly about reviews from the last 3 months, and a generic templated reply puts off 50% of consumers — worse than silence. The audit counts your unanswered reviews, your newest review date, and how you stack up against nearby competitors — your own numbers, nothing invented.</p>
@@ -140,7 +162,7 @@ button:hover{background:#095c42}
 <label>ChatGPT business profile — have you claimed your business in ChatGPT's Business Hub?
 <select id="aiv-chatgpt"><option value="">Not checked</option><option value="found">Claimed — profile is ours and current</option><option value="missing">Not claimed yet</option><option value="nolisting">Checked — no listing there to claim yet</option></select></label>
 <p class="note">ChatGPT check: sign in at chatgpt.com, open <b>Business Hub</b> in the sidebar (or chatgpt.com/business-hub), and search your business name. Claiming is free; you verify by business phone, business email, or your website domain, then OpenAI reviews it. A separate identity check may be required before edits publish. Only claim a profile that is actually yours.</p>
-<button type="submit">Run my free 10-Point Audit</button>
+<button type="submit" class="sent-btn" id="auditSubmit"><span class="sent-label">Run my free 10-Point Audit</span></button>
 </form>
 
 
@@ -170,7 +192,7 @@ Or start free — <b>four free tools, $0, no sign-up</b>: a review link maker, a
 <section class="wga-capture" aria-labelledby="wga-book-heading">
   <h2 id="wga-book-heading">Book a Free Audit Call</h2>
   <p>Thirty minutes, your real Google review numbers on the table — rating, review count, unanswered reviews, nearby competitors. No guaranteed review counts.</p>
-  <p><a class="wga-capture-btn" href="https://calendly.com/wordgetsaroundreviews/30min" target="_blank" rel="noopener">Book a Free Audit Call</a></p>
+  <p><a class="wga-capture-btn arrow-relay" href="https://calendly.com/wordgetsaroundreviews/30min" target="_blank" rel="noopener">Book a Free Audit Call</a></p>
   <p class="wga-capture-consent">Pick a time that works for you. Prefer to talk now? Call or text (309) 270-6150.</p>
 </section>
 
@@ -178,7 +200,7 @@ Or start free — <b>four free tools, $0, no sign-up</b>: a review link maker, a
   <h2 id="wga-capture-heading">Want the free Review Audit Checklist?</h2>
   <p>A one-page checklist to run on your own Google and Facebook presence — the same things we look at first in a free audit. We'll email it to you, plus a heads-up when a new free tool drops. A few emails a month, max.</p>
   <p><b>The free tools and audit stay free with no sign-up — no email needed to use them.</b> This is optional, only if you want the checklist and the new-tool alerts.</p>
-  <p><a class="wga-capture-btn" href="https://word-gets-around.kit.com/51fc33d379" target="_blank" rel="noopener">Send me the checklist</a></p>
+  <p><a class="wga-capture-btn arrow-relay" href="https://word-gets-around.kit.com/51fc33d379" target="_blank" rel="noopener">Send me the checklist</a></p>
   <p class="wga-capture-consent">That link opens our Kit signup page. We'll send a confirmation email first — you're not subscribed until you click the link in it. Unsubscribe anytime with one click in any email. We don't sell or share your email address. Questions: garry@wordgetsaroundreviews.com or (309) 270-6150.</p>
 </section>
 <style>
@@ -543,5 +565,22 @@ s0.parentNode.insertBefore(s1,s0);
 <a href="https://wordgetsaroundreviews.com/tools.html">Free review tools</a> ·
 <a href="https://wordgetsaroundreviews.com/fix-up-99.html">$99 Review Fix-Up</a>
 </nav>
+
+<script>
+/* Button-to-Sent feel for the on-page audit calculator. The Google Form
+   capture iframe below is cross-origin and untouched. */
+(function(){
+  var form=document.getElementById('auditForm'),btn=document.getElementById('auditSubmit');
+  if(!form||!btn)return;
+  form.addEventListener('submit',function(){
+    var label=btn.querySelector('.sent-label');
+    btn.classList.add('is-sending');
+    setTimeout(function(){
+      btn.classList.remove('is-sending');btn.classList.add('is-sent');
+      if(label)label.textContent='\u2713 Done \u2014 your audit is below';
+    },420);
+  });
+})();
+</script>
 </body>
 </html>

@@ -87,6 +87,28 @@
       .hero-actions{padding-right:68px}
       .btn-primary,.btn-secondary{padding-left:20px;padding-right:20px}
     }
+
+/* Micro-interactions (Dec 21): pen underline, arrow relay, button-to-Sent.
+   Pure CSS + tiny JS; respects prefers-reduced-motion. */
+.pen{position:relative;white-space:nowrap}
+.pen::after{content:"";position:absolute;left:0;right:0;bottom:.02em;height:.14em;border-radius:999px;background:currentColor;opacity:.28;transform:scaleX(0);transform-origin:left center;animation:pen-draw .9s cubic-bezier(.22,1.4,.36,1) .35s forwards}
+@keyframes pen-draw{to{transform:scaleX(1)}}
+.arrow-relay{position:relative;overflow:hidden;padding-right:52px!important;transition:background .2s ease,transform .15s ease}
+.arrow-relay::before,.arrow-relay::after{content:"\2192";position:absolute;right:20px;top:50%;font-weight:800;line-height:1;transition:transform .38s cubic-bezier(.22,1.4,.36,1),opacity .3s ease}
+.arrow-relay::before{transform:translateY(-50%)}
+.arrow-relay::after{transform:translate(-18px,14px);opacity:0}
+.arrow-relay:hover::before,.arrow-relay:focus-visible::before,.arrow-relay:active::before{transform:translate(18px,-26px);opacity:0}
+.arrow-relay:hover::after,.arrow-relay:focus-visible::after,.arrow-relay:active::after{transform:translateY(-50%);opacity:1}
+.arrow-relay:active{transform:scale(.98)}
+.sent-btn{transition:background .35s ease,transform .15s ease}
+.sent-btn:active{transform:scale(.99)}
+.sent-btn .sent-label{display:inline-block;transition:opacity .18s ease,transform .18s ease}
+.sent-btn.is-sending .sent-label{opacity:0;transform:translateY(6px)}
+.sent-btn.is-sent{background:#15803d!important}
+@media (prefers-reduced-motion:reduce){
+ .pen::after{animation:none;transform:scaleX(1)}
+ .arrow-relay::before,.arrow-relay::after,.sent-btn,.sent-btn .sent-label{transition:none}
+}
   </style>
 <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "Organization", "@id": "https://wordgetsaroundreviews.com/#org", "name": "Word Gets Around", "url": "https://wordgetsaroundreviews.com/", "email": "garry@wordgetsaroundreviews.com", "telephone": "+1-309-270-6150", "areaServed": {"@type": "Country", "name": "United States"}, "description": "Done-for-you Google and Facebook review replies and posts for home-service businesses. Every review answered. Every customer asked.", "sameAs": ["https://www.instagram.com/word_getsaround/", "https://www.pinterest.com/wordgetsaroundkits/", "https://www.youtube.com/@WordGetsAround-s1s", "https://x.com/WordGetsAround7", "https://www.linkedin.com/in/garry-younker-77419037/", "https://wordgetsaround.gumroad.com/"]}, {"@type": "Service", "name": "$99 Review Fix-Up", "serviceType": "Google and Facebook review reply service", "provider": {"@id": "https://wordgetsaroundreviews.com/#org"}, "areaServed": {"@type": "Country", "name": "United States"}, "description": "One-time per location: up to 100 unanswered reviews answered, worst reviews first, paced 10-15 per day. Work starts within 48 hours after manager access.", "offers": {"@type": "Offer", "price": "99", "priceCurrency": "USD", "url": "https://wordgetsaroundreviews.com/fix-up-99.html"}}, {"@type": "WebSite", "@id": "https://wordgetsaroundreviews.com/#website", "url": "https://wordgetsaroundreviews.com/", "name": "Word Gets Around", "publisher": {"@id": "https://wordgetsaroundreviews.com/#org"}}]}</script>
 </head>
@@ -96,16 +118,16 @@
     <nav class="nav-links">
       <a href="#options">Pricing</a>
       <a href="https://wordgetsaroundreviews.com/tools.html">Free Tools</a>
-      <a href="https://wordgetsaroundreviews.com/free-audit.html" class="nav-cta">Get Free 10-Point Audit</a>
+      <a href="https://wordgetsaroundreviews.com/free-audit.html" class="nav-cta arrow-relay">Get Free 10-Point Audit</a>
     </nav>
   </div></header>
   <section class="hero"><div class="container">
     <span class="eyebrow">For Plumbing • HVAC • Electrical • Roofing</span>
-    <h1>More 5-Star Google Reviews—Without Monthly Agency Contracts.</h1>
+    <h1>More <span class="pen">5-Star Google Reviews</span>—Without Monthly Agency Contracts.</h1>
     <p class="hero-sub">Simple, honest review systems built for home-service contractors. Ask every customer the right way, reply to every review, and own your tools outright.</p>
     <div class="hero-actions">
-      <a href="https://wordgetsaroundreviews.com/bundles-39.html" class="btn-primary">See $39 Trade Bundles</a>
-      <a href="https://wordgetsaroundreviews.com/free-audit.html" class="btn-secondary">Get Your Free 10-Point Audit</a>
+      <a href="https://wordgetsaroundreviews.com/bundles-39.html" class="btn-primary arrow-relay">See $39 Trade Bundles</a>
+      <a href="https://wordgetsaroundreviews.com/free-audit.html" class="btn-secondary arrow-relay">Get Your Free 10-Point Audit</a>
     </div>
     <p class="hero-note"><strong>Your free audit includes 3 sample replies drafted free</strong> — real replies to your actual reviews.</p>
     <p class="hero-note">Your referrals check you on Google before they call. BrightLocal's 2026 survey of 1,002 U.S. consumers found 89% expect a reply to a review, and 80% are more likely to use a business that answers every review. We make sure what they find doesn't talk them out of calling.</p>
