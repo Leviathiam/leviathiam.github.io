@@ -135,22 +135,22 @@
   <section id="options" class="section"><div class="container">
     <div class="section-header"><h2>Simple, Honest Pricing</h2><p>One shop per trade per county runs $24,999 a year. Most shops start a whole lot smaller. No long-term contracts.</p></div>
     <div class="offer-grid"><article class="card"><div>
-        <div class="price-row"><span class="price">$24,999</span><span class="price-term">per year</span></div>
+        <div class="price-row"><span class="price" data-roll="24999">$24,999</span><span class="price-term">per year</span></div>
         <h3>The Whole Town</h3>
         <p class="card-desc">One shop per trade, per county. Yours, or your competitor's.</p>
         <ul class="card-features"><li>Every review answered same business day, a post every day</li><li>Competitor watch and quarterly report</li><li>Your trade in your county locked up for 12 months</li></ul>
       </div><a href="https://wordgetsaroundreviews.com/whole-town.html" class="card-btn solid" style="background:#f5b301;color:#0a1f44;border:none">See The Whole Town</a></article><article class="card"><div>
-        <div class="price-row"><span class="price">$99</span><span class="price-term">one-time, per location</span></div>
+        <div class="price-row"><span class="price" data-roll="99">$99</span><span class="price-term">one-time, per location</span></div>
         <h3>Done-For-You Profile Fix-Up</h3>
         <p class="card-desc">Too busy running calls? Let us clean up your Google Business Profile and review flow.</p>
         <ul class="card-features"><li>Up to 100 unanswered reviews answered, paced 10–15/day, negatives first</li><li>Profile cleanup, custom review link &amp; QR setup</li><li>Starts within 48 hours after manager access</li></ul>
       </div><a href="https://wordgetsaroundreviews.com/fix-up-99.html" class="card-btn solid" style="background:#f5b301;color:#0a1f44;border:none">Book the $99 Fix-Up</a></article><article class="card featured"><span class="badge">Full System</span><div>
-        <div class="price-row"><span class="price">$39</span><span class="price-term">one-time</span></div>
+        <div class="price-row"><span class="price" data-roll="39">$39</span><span class="price-term">one-time</span></div>
         <h3>Trade Review System Bundle</h3>
         <p class="card-desc">Everything you need for your exact trade—Plumbing, HVAC, Electrical, or Roofing.</p>
         <ul class="card-features"><li>Trade-specific text &amp; email ask scripts</li><li>Print-ready QR leave-behind review card</li><li>Full positive &amp; negative reply bank</li><li>1-page staff follow-up checklist</li></ul>
       </div><a href="https://wordgetsaroundreviews.com/bundles-39.html" class="card-btn solid" style="background:#f5b301;color:#0a1f44;border:none">Pick Your Trade Bundle — $39</a></article><article class="card"><div>
-        <div class="price-row"><span class="price">$9</span><span class="price-term">one-time</span></div>
+        <div class="price-row"><span class="price" data-roll="9">$9</span><span class="price-term">one-time</span></div>
         <h3>Mini Review Reply Pack</h3>
         <p class="card-desc">A quick starter kit to stop freezing up when a customer leaves a review.</p>
         <ul class="card-features"><li>Copy-paste replies for 5-star praise</li><li>Calm, professional 1–3 star responses</li><li>Instant download, zero setup</li></ul>
@@ -243,5 +243,39 @@
 <!-- wga-contact-bar -->
 <style>@media(max-width:760px){body{padding-bottom:104px}.wga-bar{position:fixed;left:8px;right:76px;bottom:8px;z-index:9998;display:flex;gap:6px;background:#0a1f44;border:1px solid #f5b301;border-radius:14px;padding:6px;box-shadow:0 6px 24px rgba(0,0,0,.35)}.wga-bar a{flex:1;text-align:center;color:#fff;text-decoration:none;font:700 14px -apple-system,Segoe UI,Roboto,Arial,sans-serif;padding:11px 2px;border-radius:9px;background:rgba(255,255,255,.12)}.wga-bar a.wga-gold{background:#f5b301;color:#0a1f44}}@media(min-width:761px){.wga-bar{display:none}}</style>
 <nav class="wga-bar" aria-label="Contact Word Gets Around"><a href="tel:+13092706150">Call</a><a href="sms:+13092706150?&amp;body=AUDIT%20-%20my%20business%20is%20">Text AUDIT</a><a class="wga-gold" href="https://wordgetsaroundreviews.com/free-audit.html?src=sticky-bar">Free Audit</a></nav>
+<script>
+/* Rolling price numbers (Dec 22 kaizen): count into place when pricing scrolls into view.
+   Final text is always the exact price; no-JS and reduced-motion keep the static price. */
+(function(){
+  if(window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  var els=[].slice.call(document.querySelectorAll('.price'));
+  if(!els.length||!('IntersectionObserver' in window)) return;
+  function roll(el){
+    var final=el.textContent.trim();
+    var target=parseInt(final.replace(/[^0-9]/g,''),10);
+    if(!target) return;
+    var dur=750,start=null;
+    function frame(t){
+      if(!start) start=t;
+      var k=Math.min((t-start)/dur,1);
+      var eased=1-Math.pow(1-k,3);
+      var val=Math.round(target*eased);
+      el.textContent='$'+val.toLocaleString('en-US');
+      if(k<1) requestAnimationFrame(frame);
+      else el.textContent=final;
+    }
+    requestAnimationFrame(frame);
+  }
+  var io=new IntersectionObserver(function(entries){
+    entries.forEach(function(en,i){
+      if(en.isIntersecting){
+        setTimeout(function(){roll(en.target);},i*100);
+        io.unobserve(en.target);
+      }
+    });
+  },{threshold:0.4});
+  els.forEach(function(el){io.observe(el);});
+})();
+</script>
 </body>
 </html>
