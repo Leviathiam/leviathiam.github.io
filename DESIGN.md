@@ -44,9 +44,13 @@ brand assets, fonts, or copy are used.
 
 ## Color rules
 - Navy `#0a1f44` is the brand field: hero, offer bands, print cards, decks.
-- Gold `#f5b301` is the ONE accent: stars ★★★★★, primary CTA fill (navy text
-  on gold), eyebrow on navy, focus ring, pen-underline. Never decorative
-  gold body text on white (contrast), never a second accent color.
+- Gold `#f5b301` is the ONE accent, 60-30-10 (Dec 21 blur test): near-white
+  neutral ~60, navy ~30, gold ~10 and gold is the tap target — primary CTA
+  fill (navy text on gold), stars ★★★★★, sticky-bar Free Audit, focus ring,
+  pen-underline on the star phrase. Max ~3 gold elements per screen; eyebrow
+  pills, trust checks, card borders/badges, and section rules are navy/light,
+  never gold decoration. Never decorative gold body text on white (contrast),
+  never a second accent color.
 - Working surfaces stay near-white `#f8fafc`/`#ffffff` with hairline
   `#e2e8f0` borders. Green only for success/sent states. Red only for gaps/errors.
 
@@ -55,10 +59,12 @@ brand assets, fonts, or copy are used.
 - Prices tabular (`font-variant-numeric: tabular-nums`), always exact, always
   with term ("one-time", "per location"). No estimate language.
 - Container 1080px, 20px gutters; sections 68px; cards radius 12–14px,
-  featured card = 2px gold border + soft navy shadow + gold badge (navy text).
-- Hero: navy gradient (`#0a1f44` → `#06142e`), white headline, gold eyebrow
+  featured card = 2px navy border + soft navy shadow + navy badge (white text);
+  its button is the one gold element on the card.
+- Hero: navy gradient (`#0a1f44` → `#06142e`), white headline, light eyebrow
   pill, light sub-copy `#dbe4f5`, gold primary + transparent/white-outline
-  secondary, trust strip in light text with gold checks.
+  secondary, trust strip in light text with light checks. Nav CTA is navy;
+  the hero primary and sticky Free Audit are the gold tap targets.
 
 ## Components
 - Primary button: gold fill, navy 700 text, radius 8px, padding 15px 28px,
