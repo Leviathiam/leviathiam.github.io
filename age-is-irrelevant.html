@@ -61,7 +61,7 @@ Your phone could not play the video. Call us and we will walk you through it: (3
 <label for="phone">Your phone number</label><input id="phone" type="tel" autocomplete="tel">
 <label for="q">What would you like AI to help you do?</label><textarea id="q" rows="3"></textarea>
 <button type="submit">SEND MY QUESTION</button>
-<p class="small">This opens your email app with your answers filled in. Nothing is sent until you tap send there.</p>
+<p class="small">This opens your text app with your answers filled in. Tap send there and we get it.</p>
 </form>
 <a class="btn" href="tel:+13092706150">OR JUST CALL<br>(309) 270-6150</a>
 <p class="foot">Age Is Irrelevant · Word Gets Around<br>Learn AI the easy way.</p>
@@ -69,5 +69,5 @@ Your phone could not play the video. Call us and we will walk you through it: (3
 <script>
 document.getElementById('f').addEventListener('submit',function(e){e.preventDefault();
 var n=document.getElementById('name').value,p=document.getElementById('phone').value,q=document.getElementById('q').value;
-location.href='mailto:garry@wordgetsaroundreviews.com?subject='+encodeURIComponent('Age Is Irrelevant — first free lesson')+'&body='+encodeURIComponent('Name: '+n+'\nPhone: '+p+'\nI want help with: '+q);});
+location.href='sms:+13092706150?&body='+encodeURIComponent('Age Is Irrelevant — first free lesson\nName: '+n+'\nPhone: '+p+'\nI want help with: '+q);});
 </script></body></html>
