@@ -40,7 +40,7 @@ brand assets, fonts, or copy are used.
 - Name: **Word Gets Around**. Tagline, gold on navy: *Every review answered. Every customer asked.*
 - Phone (309) 270-6150 · wordgetsaroundreviews.com · free audit at /free-audit.html
 - Never: home address/town in marketing copy, phone-only/little-guy framing,
-  invented proof/reviews/clients, ranking promises, $199 named cold.
+  invented proof/reviews/clients, ranking promises, the monthly price named cold.
 
 ## Color rules
 - Navy `#0a1f44` is the brand field: hero, offer bands, print cards, decks.
